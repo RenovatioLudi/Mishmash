@@ -4,6 +4,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import gtnhqol.hodgepodge.Hodgepodge;
 import gtnhqol.hodgepodge.logic.MusicDelay;
 import net.minecraft.client.Minecraft;
+//#if <=26.1.2
+import net.minecraft.client.resources.sounds.SoundInstance;
+//#endif
 import net.minecraft.client.sounds.MusicManager;
 import net.minecraft.sounds.Music;
 import net.minecraft.util.Mth;
@@ -12,6 +15,10 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+//#if <=26.1.2
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+//#endif
 
 /** The wait between two music tracks. */
 @Mixin(MusicManager.class)
@@ -23,6 +30,12 @@ public abstract class MusicMixin {
     @Shadow
     @Final
     private RandomSource random;
+    //#if <=26.1.2
+    @Shadow
+    private SoundInstance currentMusic;
+    @Shadow
+    private int nextSongDelay;
+    //#endif
     //#if >=26.1.2
     @Shadow
     private MusicManager.MusicFrequency gameMusicFrequency;
@@ -40,6 +53,14 @@ public abstract class MusicMixin {
     private int hodgepodge$afterTrack(int vanilla) {
         return hodgepodge$applies() ? hodgepodge$delay() : vanilla;
     }
+    //#if <=26.1.2
+
+    // leaving a dimension, among other things, stops the track and would leave the track type's longest wait
+    @Inject(method = "stopPlaying()V", require = 0, at = @At("HEAD"))
+    private void hodgepodge$afterStop(CallbackInfo ci) {
+        if (currentMusic != null && hodgepodge$applies()) nextSongDelay = hodgepodge$delay();
+    }
+    //#endif
     //#if >=26.2
 
     // leaving a dimension, among other things, restarts the wait

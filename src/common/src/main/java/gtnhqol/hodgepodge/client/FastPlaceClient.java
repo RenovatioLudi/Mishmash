@@ -5,10 +5,14 @@ import gtnhqol.hodgepodge.logic.FastPlace;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+//#if >=1.21.1
+import net.minecraft.core.component.DataComponents;
+//#endif
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -30,8 +34,16 @@ public final class FastPlaceClient {
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty()) held = player.getOffhandItem();
         if (!(held.getItem() instanceof BlockItem)) return delay;
+        // carrots, berries and the like plant a block too, but holding use must go on eating them
+        //#if 1.20.1
+        if (held.getItem().isEdible()) return delay;
+        //#else
+        if (held.has(DataComponents.FOOD)) return delay;
+        //#endif
 
         BlockPos pos = hit.getBlockPos();
+        // a composter takes one item after another on the same face
+        if (player.level().getBlockState(pos).is(Blocks.COMPOSTER)) return delay;
         Direction face = hit.getDirection();
         return RULE.beforeCountdown(delay, pos.getX(), pos.getY(), pos.getZ(),
                 face.getStepX(), face.getStepY(), face.getStepZ());
