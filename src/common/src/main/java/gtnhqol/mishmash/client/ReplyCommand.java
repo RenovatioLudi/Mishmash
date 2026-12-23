@@ -86,7 +86,9 @@ public final class ReplyCommand {
     public static boolean run(ClientPacketListener connection, String command) {
         String text = ReplyLine.text(command);
         if (text == null || !Mishmash.settings.replyCommand) return false;
-        CommandNode<?> node = commandList(connection).getRoot().getChild("r");
+        CommandDispatcher<?> commands = commandList(connection);
+        if (commands == null) return false;
+        CommandNode<?> node = commands.getRoot().getChild("r");
         // the server, or another mod, has its own /r
         if (node != null && node != ownNode) return false;
         if (heardOn.get() != connection) {
@@ -99,12 +101,13 @@ public final class ReplyCommand {
         return true;
     }
 
-    /** The commands the server sent, with any that other mods added on this side. */
+    /** The commands the server sent, with any that other mods added on this side. Null if they cannot be read. */
     public static CommandDispatcher<?> commandList(ClientPacketListener connection) {
         //#if <=26.3
         return connection.getCommands();
         //#else
-        return ((CommandBoxAccessor) connection.commandSuggestions()).mishmash$dispatcher();
+        Object box = connection.commandSuggestions();
+        return box instanceof CommandBoxAccessor accessor ? accessor.mishmash$dispatcher() : null;
         //#endif
     }
 

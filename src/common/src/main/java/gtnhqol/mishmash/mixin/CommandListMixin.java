@@ -24,8 +24,8 @@ public abstract class CommandListMixin {
         //#if <=26.3
         ReplyCommand.addNode(ReplyCommand.commandList((ClientPacketListener) (Object) this));
         //#else
-        ReplyCommand.addNode(((CommandBoxAccessor) ((ClientCommonPacketListenerImpl) (Object) this)
-                .commandSuggestions()).mishmash$dispatcher());
+        Object box = ((ClientCommonPacketListenerImpl) (Object) this).commandSuggestions();
+        if (box instanceof CommandBoxAccessor accessor) ReplyCommand.addNode(accessor.mishmash$dispatcher());
         //#endif
     }
 }

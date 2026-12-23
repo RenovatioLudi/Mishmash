@@ -26,8 +26,8 @@ public final class ConfirmExit {
 
     /** Called when the game is about to stop. True cancels that and shows the question. */
     public static boolean intercept() {
-        if (!wanted()) return false;
-        ClientCompat.clearCloseRequest();
+        // a window close that cannot be undone would ask again every frame, so let the game close instead
+        if (!wanted() || !ClientCompat.clearCloseRequest()) return false;
         Screen current = ClientCompat.screen();
         if (!(current instanceof ConfirmExitScreen)) ClientCompat.setScreen(new ConfirmExitScreen(current));
         return true;
