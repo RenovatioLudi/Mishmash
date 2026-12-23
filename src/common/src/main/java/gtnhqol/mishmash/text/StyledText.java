@@ -13,27 +13,15 @@ import net.minecraft.util.FormattedCharSink;
  */
 public final class StyledText {
 
-    private static volatile TextCodes.Options options = TextCodes.Options.ALL;
-    private static volatile boolean enabled;
-    private static volatile float waveAmplitude = 2F;
     /** Set while a glyph that is upside down is being drawn (render thread only). */
     public static boolean flipGlyph;
 
     private StyledText() {
     }
 
-    /** Call once from each loader's client start, after the settings are read. */
-    public static void init() {
-        Settings settings = Mishmash.settings;
-        if (!settings.styledText) return;
-        options = new TextCodes.Options(settings.textAmpersandCodes, settings.textRgbColors, settings.textGradients,
-                settings.textRainbow, settings.textWave, settings.textUpsideDown, settings.textShadow);
-        waveAmplitude = settings.textWaveAmplitude;
-        enabled = true;
-    }
-
+    // the settings are read as they are used, so a change on the config screen applies at once
     public static float waveAmplitude() {
-        return waveAmplitude;
+        return Mishmash.settings.textWaveAmplitude;
     }
 
     /**
@@ -41,10 +29,13 @@ public final class StyledText {
      * itself, else the game method's result.
      */
     public static Boolean iterate(String text, int start, Style current, Style reset, FormattedCharSink sink) {
-        if (!enabled) return null;
-        TextCodes.Options codes = options;
+        Settings settings = Mishmash.settings;
+        if (!settings.styledText) return null;
         TextFx carried = StyleFx.of(current);
-        if (carried == null && !TextCodes.needsParsing(text, start, codes.ampersand())) return null;
+        if (carried == null && !TextCodes.needsParsing(text, start, settings.textAmpersandCodes)) return null;
+        TextCodes.Options codes = new TextCodes.Options(settings.textAmpersandCodes, settings.textRgbColors,
+                settings.textGradients, settings.textRainbow, settings.textWave, settings.textUpsideDown,
+                settings.textShadow);
         TextCodes.Converted converted = TextCodes.convert(text, start, codes.ampersand());
         return new Run(converted, plain(current), plain(reset), carried, codes, sink).run();
     }

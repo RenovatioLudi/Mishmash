@@ -26,13 +26,15 @@ public final class MenuBlur {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    private static boolean enabled;
+    private static boolean available;
     private static int strength;
     private static int fadeMillis;
-    private static int topColor;
-    private static int bottomColor;
-    private static boolean hasTopColor;
-    private static boolean hasBottomColor;
+    /** The text of the settings that need reading, so it is only done when one changes. */
+    private static String excludedText;
+    private static String topText;
+    private static String bottomText;
+    private static Integer topColor;
+    private static Integer bottomColor;
     private static final Set<String> excluded = new HashSet<>();
 
     private static boolean blurring;
@@ -49,33 +51,47 @@ public final class MenuBlur {
     }
 
     /**
-     * Call once from each loader's client start, after the settings are read. Does nothing if another blur mod is
-     * installed ({@code otherBlurMod}).
+     * Call once from each loader's client start. Without this, or if another blur mod is installed
+     * ({@code otherBlurMod}), nothing is blurred.
      */
     public static void init(boolean otherBlurMod) {
+        available = !otherBlurMod;
+    }
+
+    // read every frame, so that a change on the config screen applies at once
+    private static void readSettings() {
         Settings settings = Mishmash.settings;
-        enabled = settings.menuBlur && !otherBlurMod;
         strength = settings.menuBlurRadius;
         fadeMillis = settings.menuBlurFadeTime;
-        for (String name : settings.menuBlurExcludedScreens.split(",")) excluded.add(name.trim());
-        try {
-            topColor = Integer.parseUnsignedInt(settings.menuBlurGradientTopColor, 16);
-            hasTopColor = true;
-        } catch (NumberFormatException e) {
-            LOGGER.warn("menuBlurGradientTopColor is not AARRGGBB, keeping the game's colour");
+        if (!settings.menuBlurExcludedScreens.equals(excludedText)) {
+            excludedText = settings.menuBlurExcludedScreens;
+            excluded.clear();
+            for (String name : excludedText.split(",")) excluded.add(name.trim());
         }
+        if (!settings.menuBlurGradientTopColor.equals(topText)) {
+            topText = settings.menuBlurGradientTopColor;
+            topColor = color("menuBlurGradientTopColor", topText);
+        }
+        if (!settings.menuBlurGradientBottomColor.equals(bottomText)) {
+            bottomText = settings.menuBlurGradientBottomColor;
+            bottomColor = color("menuBlurGradientBottomColor", bottomText);
+        }
+    }
+
+    private static Integer color(String setting, String text) {
         try {
-            bottomColor = Integer.parseUnsignedInt(settings.menuBlurGradientBottomColor, 16);
-            hasBottomColor = true;
+            return Integer.parseUnsignedInt(text, 16);
         } catch (NumberFormatException e) {
-            LOGGER.warn("menuBlurGradientBottomColor is not AARRGGBB, keeping the game's colour");
+            LOGGER.warn("{} is not AARRGGBB, keeping the game's colour", setting);
+            return null;
         }
     }
 
     /** Called after the world is drawn, before the HUD and the open screen. */
     public static void render(float partialTick) {
         Minecraft mc = Minecraft.getInstance();
-        boolean wanted = enabled && mc.level != null && mc.screen != null
+        readSettings();
+        boolean wanted = available && Mishmash.settings.menuBlur && mc.level != null && mc.screen != null
                 // by name, so a screen from a mod that is not installed can be listed too
                 && !excluded.contains(mc.screen.getClass().getName());
         if (wanted && !blurring) fadeStart = Util.getMillis();
@@ -103,7 +119,7 @@ public final class MenuBlur {
             run(copy, main, 0F, 0F, 0F, partialTick);
         } catch (IOException | RuntimeException e) {
             LOGGER.error("The menu blur failed and is off until the game restarts", e);
-            enabled = false;
+            available = false;
             blurring = false;
         } finally {
             main.setFilterMode(filter);
@@ -154,11 +170,11 @@ public final class MenuBlur {
     }
 
     public static int topColor(int vanilla) {
-        return blurring && hasTopColor ? faded(topColor) : vanilla;
+        return blurring && topColor != null ? faded(topColor) : vanilla;
     }
 
     public static int bottomColor(int vanilla) {
-        return blurring && hasBottomColor ? faded(bottomColor) : vanilla;
+        return blurring && bottomColor != null ? faded(bottomColor) : vanilla;
     }
 
     private static int faded(int color) {

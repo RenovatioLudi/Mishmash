@@ -79,7 +79,8 @@ public final class ConfigScreen extends Screen {
         } else {
             addRenderableWidget(new StringWidget(left, y + 6, 240, 9, name, font));
             EditBox box = new EditBox(font, left + 250, y, 60, 20, name);
-            box.setMaxLength(5);
+            // numbers are short; class names and colours are not
+            box.setMaxLength(value.matches("-?\\d+") ? 5 : 1024);
             box.setValue(value);
             box.setResponder(text -> values.put(key, text));
             box.setTooltip(tooltip);
