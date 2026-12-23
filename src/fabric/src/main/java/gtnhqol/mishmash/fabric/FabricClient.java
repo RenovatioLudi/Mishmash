@@ -33,5 +33,6 @@ public final class FabricClient implements ClientModInitializer {
                 InputConstants.Type.KEYBOARD, unbound, category));
         //#endif
         Mishmash.load("pickup into inventory", () -> FabricPickup.client(category));
+        Mishmash.load("the use keys", () -> FabricUseKeys.client(category));
     }
 }

@@ -4,3 +4,5 @@ neoforge/ 1.21.1 26.1.2 26.2 26.3 26.4
 common/src/main/java/gtnhqol/mishmash/client/RefreshSoundsButton.java 1.21.1 26.1.2 26.2 26.3 26.4
 common/src/main/java/gtnhqol/mishmash/mixin/WindowMixin.java 26.1.2 26.2 26.3 26.4
 common/src/main/java/gtnhqol/mishmash/mixin/CommandBoxAccessor.java 26.4
+common/src/main/java/gtnhqol/mishmash/usekeys/mixin/AxeItemAccessor.java 1.20.1 1.21.1 26.1.2 26.2
+common/src/main/java/gtnhqol/mishmash/usekeys/mixin/ShovelItemAccessor.java 1.20.1 1.21.1 26.1.2 26.2

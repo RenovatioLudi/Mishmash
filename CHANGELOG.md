@@ -7,4 +7,5 @@
 - A question before the game closes, `/r` to reply to the last whisper, and a config screen with every setting.
 - Pickup into inventory, from Pickup Into Inventory: picked-up items fill the main inventory before empty hotbar slots.
 - Faces in the multiplayer screen's player list, from TabFaces.
+- One key each to eat, drink a potion and throw an ender pearl, and Torch Aid, after Zyin's HUD.
 - Each feature stands alone: if another mod stops one from loading, the rest still work.

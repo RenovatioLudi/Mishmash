@@ -41,6 +41,7 @@ public final class ForgeEntry {
             ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Mishmash.load("pickup into inventory", () -> ForgePickupClient.init(modBus));
+            Mishmash.load("the use keys", () -> ForgeUseKeys.init(modBus));
         }
     }
 }

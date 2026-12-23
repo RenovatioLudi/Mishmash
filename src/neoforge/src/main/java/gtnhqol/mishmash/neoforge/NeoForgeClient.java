@@ -47,5 +47,6 @@ public final class NeoForgeClient {
         });
         //#endif
         Mishmash.load("pickup into inventory", () -> NeoForgePickup.client(modBus, category));
+        Mishmash.load("the use keys", () -> NeoForgeUseKeys.client(modBus, category));
     }
 }

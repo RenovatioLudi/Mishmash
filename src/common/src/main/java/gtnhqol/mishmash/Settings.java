@@ -49,6 +49,17 @@ public final class Settings {
     /** TabFaces' name for it, as is its default. */
     public boolean enableFacesInServerMenu = true;
     public int faceRetrySeconds = 60;
+    /** The use keys' settings, with the defaults Zyin's HUD had. */
+    public boolean eatingAid = true;
+    public boolean potionAid = true;
+    public boolean enderPearlAid = true;
+    public boolean torchAid = true;
+    public boolean basicEating = false;
+    public boolean eatGoldenFood = false;
+    public boolean eatRawFood = false;
+    public boolean prioritizeFoodInHotbar = false;
+    public boolean usePvpSoup = false;
+    public boolean torchAidKeepsToolActions = true;
 
     private final Path file;
     private final Consumer<String> warn;
@@ -106,6 +117,16 @@ public final class Settings {
         resyncAfterPickup = bool(p, "resyncAfterPickup", resyncAfterPickup);
         enableFacesInServerMenu = bool(p, "enableFacesInServerMenu", enableFacesInServerMenu);
         faceRetrySeconds = number(p, "faceRetrySeconds", faceRetrySeconds, 10, 99999);
+        eatingAid = bool(p, "eatingAid", eatingAid);
+        potionAid = bool(p, "potionAid", potionAid);
+        enderPearlAid = bool(p, "enderPearlAid", enderPearlAid);
+        torchAid = bool(p, "torchAid", torchAid);
+        basicEating = bool(p, "basicEating", basicEating);
+        eatGoldenFood = bool(p, "eatGoldenFood", eatGoldenFood);
+        eatRawFood = bool(p, "eatRawFood", eatRawFood);
+        prioritizeFoodInHotbar = bool(p, "prioritizeFoodInHotbar", prioritizeFoodInHotbar);
+        usePvpSoup = bool(p, "usePvpSoup", usePvpSoup);
+        torchAidKeepsToolActions = bool(p, "torchAidKeepsToolActions", torchAidKeepsToolActions);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -260,7 +281,28 @@ public final class Settings {
                 "# Players' faces in the list that appears over a server's player count in the multiplayer screen.",
                 "enableFacesInServerMenu=" + enableFacesInServerMenu,
                 "# Seconds before a face that could not be fetched is tried again (10-99999).",
-                "faceRetrySeconds=" + faceRetrySeconds));
+                "faceRetrySeconds=" + faceRetrySeconds,
+                "",
+                "# One key each to eat, to drink a potion and to throw an ender pearl from anywhere in the inventory.",
+                "eatingAid=" + eatingAid,
+                "potionAid=" + potionAid,
+                "enderPearlAid=" + enderPearlAid,
+                "# Right click with a pickaxe, axe, shovel or empty hand places a torch. Also covers the Place Torch key.",
+                "torchAid=" + torchAid,
+                "# Eating: false picks the food that wastes the least hunger, true the one with the highest saturation per",
+                "# hunger point.",
+                "basicEating=" + basicEating,
+                "# Golden apples and golden carrots.",
+                "eatGoldenFood=" + eatGoldenFood,
+                "# Raw meat and raw fish.",
+                "eatRawFood=" + eatRawFood,
+                "# Use food on the hotbar before looking in the main inventory.",
+                "prioritizeFoodInHotbar=" + prioritizeFoodInHotbar,
+                "# For servers with a PvP Soup or Fast Soup plugin: mushroom stew is used at once and before other food.",
+                "usePvpSoup=" + usePvpSoup,
+                "# An axe still strips logs and a shovel still makes paths; Torch Aid only acts where the tool would not.",
+                "# false: Torch Aid places a torch there too.",
+                "torchAidKeepsToolActions=" + torchAidKeepsToolActions));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {
