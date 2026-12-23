@@ -12,7 +12,6 @@ Defaults are what a GT New Horizons player sees.
 
 - Picked-up items fill the main inventory before they fill empty hotbar slots. Turn it on or off with `/pickupinv`,
   in the config screen, or with a key you bind under Controls > Mishmash.
-
 - Sent chat and commands are still there after a restart, kept separately for each world and server. The last 50 are
   kept, in `localdata/command_history/` in the game folder.
 - Chat keeps 8191 lines instead of 100.
