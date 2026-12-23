@@ -41,6 +41,11 @@ public final class Settings {
     /** GT New Horizons' own name for it (its core mod, not Hodgepodge). */
     public boolean showConfirmExitWindow = true;
     public boolean replyCommand = true;
+    /** The player's own choice; on the hosting machine also the default for players who haven't chosen. */
+    public boolean pickupIntoInventory = true;
+    public boolean allowHotbarWhenInventoryFull = true;
+    public boolean allowPlayerOverride = true;
+    public boolean resyncAfterPickup = true;
 
     private final Path file;
     private final Consumer<String> warn;
@@ -92,6 +97,10 @@ public final class Settings {
         defaultLanPort = number(p, "defaultLanPort", defaultLanPort, 0, 65535);
         showConfirmExitWindow = bool(p, "showConfirmExitWindow", showConfirmExitWindow);
         replyCommand = bool(p, "replyCommand", replyCommand);
+        pickupIntoInventory = bool(p, "pickupIntoInventory", pickupIntoInventory);
+        allowHotbarWhenInventoryFull = bool(p, "allowHotbarWhenInventoryFull", allowHotbarWhenInventoryFull);
+        allowPlayerOverride = bool(p, "allowPlayerOverride", allowPlayerOverride);
+        resyncAfterPickup = bool(p, "resyncAfterPickup", resyncAfterPickup);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -229,7 +238,19 @@ public final class Settings {
                 "showConfirmExitWindow=" + showConfirmExitWindow,
                 "",
                 "# /r <message> replies to the last player who whispered to you, where nothing else provides /r.",
-                "replyCommand=" + replyCommand));
+                "replyCommand=" + replyCommand,
+                "",
+                "# Picked-up items fill the main inventory before empty hotbar slots. The server does this, so it needs",
+                "# Mishmash too. Your own choice; players can also use /pickupinv. In a world you host, it is also the",
+                "# default for players who haven't chosen.",
+                "pickupIntoInventory=" + pickupIntoInventory,
+                "# The next three are read by the server when it starts.",
+                "# With the main inventory full, items picked up off the ground may still go to the hotbar.",
+                "allowHotbarWhenInventoryFull=" + allowHotbarWhenInventoryFull,
+                "# Players may choose for themselves; false puts pickupIntoInventory above on everyone.",
+                "allowPlayerOverride=" + allowPlayerOverride,
+                "# Correct a hotbar slot that a player's game may have filled by itself.",
+                "resyncAfterPickup=" + resyncAfterPickup));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {

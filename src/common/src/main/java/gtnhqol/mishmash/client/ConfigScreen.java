@@ -1,10 +1,12 @@
 package gtnhqol.mishmash.client;
 
 import gtnhqol.mishmash.Mishmash;
+import gtnhqol.mishmash.pickup.client.PickupClient;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.client.Minecraft;
 //#if 1.20.1
 import net.minecraft.client.gui.GuiGraphics;
 //#endif
@@ -114,7 +116,10 @@ public final class ConfigScreen extends Screen {
         // only what was touched, so that a key pressed while the screen was open keeps its effect
         Map<String, String> changes = new LinkedHashMap<>(values);
         changes.entrySet().removeIf(entry -> entry.getValue().equals(before.get(entry.getKey())));
+        boolean pickedUp = Mishmash.settings.pickupIntoInventory;
         Mishmash.settings.change(changes);
+        // the server keeps each player's choice, so it has to hear of a change
+        if (Mishmash.settings.pickupIntoInventory != pickedUp) PickupClient.enabledChanged(Minecraft.getInstance());
         values.putAll(Mishmash.settings.values());
         before = Map.copyOf(values);
         super.removed();

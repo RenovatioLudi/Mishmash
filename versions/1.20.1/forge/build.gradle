@@ -24,6 +24,10 @@ legacyForge {
         client {
             client()
         }
+        server {
+            server()
+            programArgument '--nogui'
+        }
     }
 
     mods {
@@ -37,6 +41,7 @@ legacyForge {
 mixin {
     add sourceSets.main, "${mod_id}.refmap.json"
     config "${mod_id}.mixins.json"
+    config "${mod_id}.pickup.mixins.json"
 }
 
 dependencies {
@@ -52,7 +57,7 @@ dependencies {
 }
 
 tasks.named('jar', Jar) {
-    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json"])
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.pickup.mixins.json"])
 }
 
 // Fills ${...} in mods.toml from gradle.properties

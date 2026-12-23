@@ -50,8 +50,8 @@ public final class FastPlaceClient {
     }
 
     private static void handleKey() {
-        if (Mishmash.fastPlaceKey == null) return;
-        while (Mishmash.fastPlaceKey.consumeClick()) {
+        if (Keys.fastPlace == null) return;
+        while (Keys.fastPlace.consumeClick()) {
             boolean on = !Mishmash.settings.fastBlockPlacing;
             Mishmash.settings.setFastBlockPlacing(on);
             ClientCompat.overlayMessage(

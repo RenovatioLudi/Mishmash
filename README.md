@@ -2,10 +2,16 @@
 
 Small quality of life features in one mod, for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and
 26.4 (NeoForge, Fabric). Most come from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge).
-Client only: nothing is needed on a server. Not affiliated with the GTNH team.
+Not affiliated with the GTNH team.
+
+Nearly everything works on your side alone. Pickup into inventory also needs Mishmash on the server; players without it
+can still join that server, and you can join servers without it.
 
 ## What it does
 Defaults are what a GT New Horizons player sees.
+
+- Picked-up items fill the main inventory before they fill empty hotbar slots. Turn it on or off with `/pickupinv`,
+  in the config screen, or with a key you bind under Controls > Mishmash.
 
 - Sent chat and commands are still there after a restart, kept separately for each world and server. The last 50 are
   kept, in `localdata/command_history/` in the game folder.
@@ -33,6 +39,10 @@ Every feature can be turned off, and the numbers above can be changed. Use the "
 `config/mishmash.properties`, which is written on the first start with a comment on each setting. The file is read
 when the game starts. The config screen is in English only.
 
+A server reads the same file, and only the pickup settings matter there: `pickupIntoInventory` is the default for
+players who haven't chosen, `allowPlayerOverride=false` puts it on everyone, and `allowHotbarWhenInventoryFull=false`
+leaves items on the ground once the main inventory is full.
+
 ## Good to know
 - History files have the same names as Hodgepodge's on 1.7.10, so you can copy `localdata/command_history/` across.
   The exception is a server still called "Minecraft Server", such as a direct connect: its history goes by name and
@@ -43,8 +53,11 @@ when the game starts. The config screen is in English only.
 
 ## Credits
 Based on [Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge) by mitchej123 and the GT New Horizons Team. The
-first eleven features above, their setting names, their translations and the history file naming come from it.
-Changed in December 2026: rewritten for Minecraft 1.20.1 and newer.
+features from kept chat history down to F1 keeping the hand come from it, with their setting names, their translations
+and the history file naming. Changed in December 2026: rewritten for Minecraft 1.20.1 and newer.
+
+Pickup into inventory is a port of [Pickup Into Inventory](https://github.com/mikkerlo/PickupIntoInventory) by
+greatkorn (mikkerlo), MIT.
 
 The question before closing follows the one in GT New Horizons' core mod
 ([NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod)), written again for modern Minecraft.
@@ -53,5 +66,5 @@ The question before closing follows the one in GT New Horizons' core mod
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
 
 ## License
-LGPL-3.0, like Hodgepodge, which this mod is ported from. See `LICENSE` and `COPYING`. The Forge 1.20.1 jar contains
-[MixinExtras](https://github.com/LlamaLad7/MixinExtras) (MIT).
+GPL-3.0. Parts come from projects under the LGPL-3.0 and MIT; see `THIRD_PARTY_NOTICES.md`. The Forge 1.20.1 jar
+contains [MixinExtras](https://github.com/LlamaLad7/MixinExtras) (MIT).

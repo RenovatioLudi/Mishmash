@@ -47,5 +47,14 @@
   "mishmash.option.showConfirmExitWindow.tooltip": "Asks before the game closes.",
   "mishmash.option.replyCommand": "/r replies to whispers",
   "mishmash.option.replyCommand.tooltip": "/r <message> replies to the last player who whispered to you. Suggestions for it appear after you rejoin.",
-  "mishmash.reply.long": "That reply is too long to send."
+  "mishmash.reply.long": "That reply is too long to send.",
+  "key.mishmash.togglePickup": "Toggle pickup into inventory",
+  "mishmash.option.pickupIntoInventory": "Pick up into inventory",
+  "mishmash.option.pickupIntoInventory.tooltip": "Picked-up items fill the main inventory before empty hotbar slots. The server needs Mishmash too. /pickupinv also changes it.",
+  "mishmash.option.allowHotbarWhenInventoryFull": "Use hotbar when full (server)",
+  "mishmash.option.allowHotbarWhenInventoryFull.tooltip": "With the main inventory full, items picked up off the ground may still go to the hotbar. For the world you host, from the next time it loads.",
+  "mishmash.option.allowPlayerOverride": "Per-player settings (server)",
+  "mishmash.option.allowPlayerOverride.tooltip": "Players may choose pickup into inventory for themselves. For the world you host, from the next time it loads.",
+  "mishmash.option.resyncAfterPickup": "Repair slots after pickup (server)",
+  "mishmash.option.resyncAfterPickup.tooltip": "Corrects a hotbar slot that a player's game may have filled by itself. For the world you host, from the next time it loads."
 }

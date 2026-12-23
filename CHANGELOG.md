@@ -5,4 +5,5 @@
   behind closed chat, a Refresh Sounds button, a curved Master Volume slider, no crosshair over screens, no particles from your own effects, a shorter
   wait between music tracks, a fixed Open to LAN port, fast block placing, and F1 keeping the hand.
 - A question before the game closes, `/r` to reply to the last whisper, and a config screen with every setting.
+- Pickup into inventory, from Pickup Into Inventory: picked-up items fill the main inventory before empty hotbar slots.
 - Each feature stands alone: if another mod stops one from loading, the rest still work.
