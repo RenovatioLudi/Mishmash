@@ -32,6 +32,8 @@ Defaults are what a GT New Horizons player sees.
   no item, and back.
 - Closing the game, from the window or with "Quit Game", asks first. "Don't Show Again!" quits and stops asking.
 - `/r <message>` replies to the last player who whispered to you, on servers and mods that have no `/r` of their own.
+- In the multiplayer screen, the list over a server's player count shows each player's face. It is fetched from
+  Mojang, so a player with a default skin or on an offline server has none.
 
 ## Settings
 Every feature can be turned off, and the numbers above can be changed. Use the "Config" button in the mod list
@@ -58,6 +60,8 @@ and the history file naming. Changed in December 2026: rewritten for Minecraft 1
 
 Pickup into inventory is a port of [Pickup Into Inventory](https://github.com/mikkerlo/PickupIntoInventory) by
 greatkorn (mikkerlo), MIT.
+
+The faces in the server list are a port of that part of TabFaces by jack (LGPL-3.0).
 
 The question before closing follows the one in GT New Horizons' core mod
 ([NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod)), written again for modern Minecraft.

@@ -56,5 +56,9 @@
   "mishmash.option.allowPlayerOverride": "Per-player settings (server)",
   "mishmash.option.allowPlayerOverride.tooltip": "Players may choose pickup into inventory for themselves. For the world you host, from the next time it loads.",
   "mishmash.option.resyncAfterPickup": "Repair slots after pickup (server)",
-  "mishmash.option.resyncAfterPickup.tooltip": "Corrects a hotbar slot that a player's game may have filled by itself. For the world you host, from the next time it loads."
+  "mishmash.option.resyncAfterPickup.tooltip": "Corrects a hotbar slot that a player's game may have filled by itself. For the world you host, from the next time it loads.",
+  "mishmash.option.enableFacesInServerMenu": "Faces in the server list",
+  "mishmash.option.enableFacesInServerMenu.tooltip": "Shows each player's face in the list over a server's player count.",
+  "mishmash.option.faceRetrySeconds": "Face retry (seconds)",
+  "mishmash.option.faceRetrySeconds.tooltip": "Seconds before a face that could not be fetched is tried again (10-99999)."
 }

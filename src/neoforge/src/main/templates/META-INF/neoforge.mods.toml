@@ -9,7 +9,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-credits="Hodgepodge by mitchej123 and the GT New Horizons Team; Pickup Into Inventory by mikkerlo"
+credits="Hodgepodge by mitchej123 and the GT New Horizons Team; Pickup Into Inventory by mikkerlo; TabFaces by jack"
 description='''
 Small quality of life features, most of them from GT New Horizons' Hodgepodge, ported by ${mod_authors}. Not affiliated with the GTNH team.
 '''
@@ -37,3 +37,6 @@ config="mishmash.mixins.json"
 
 [[mixins]]
 config="mishmash.pickup.mixins.json"
+
+[[mixins]]
+config="mishmash.tabfaces.mixins.json"

@@ -46,6 +46,9 @@ public final class Settings {
     public boolean allowHotbarWhenInventoryFull = true;
     public boolean allowPlayerOverride = true;
     public boolean resyncAfterPickup = true;
+    /** TabFaces' name for it, as is its default. */
+    public boolean enableFacesInServerMenu = true;
+    public int faceRetrySeconds = 60;
 
     private final Path file;
     private final Consumer<String> warn;
@@ -101,6 +104,8 @@ public final class Settings {
         allowHotbarWhenInventoryFull = bool(p, "allowHotbarWhenInventoryFull", allowHotbarWhenInventoryFull);
         allowPlayerOverride = bool(p, "allowPlayerOverride", allowPlayerOverride);
         resyncAfterPickup = bool(p, "resyncAfterPickup", resyncAfterPickup);
+        enableFacesInServerMenu = bool(p, "enableFacesInServerMenu", enableFacesInServerMenu);
+        faceRetrySeconds = number(p, "faceRetrySeconds", faceRetrySeconds, 10, 99999);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -250,7 +255,12 @@ public final class Settings {
                 "# Players may choose for themselves; false puts pickupIntoInventory above on everyone.",
                 "allowPlayerOverride=" + allowPlayerOverride,
                 "# Correct a hotbar slot that a player's game may have filled by itself.",
-                "resyncAfterPickup=" + resyncAfterPickup));
+                "resyncAfterPickup=" + resyncAfterPickup,
+                "",
+                "# Players' faces in the list that appears over a server's player count in the multiplayer screen.",
+                "enableFacesInServerMenu=" + enableFacesInServerMenu,
+                "# Seconds before a face that could not be fetched is tried again (10-99999).",
+                "faceRetrySeconds=" + faceRetrySeconds));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {
