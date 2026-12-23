@@ -42,11 +42,11 @@ public final class FastPlaceClient {
         //#endif
 
         BlockPos pos = hit.getBlockPos();
-        // a composter takes one item after another on the same face
-        if (player.level().getBlockState(pos).is(Blocks.COMPOSTER)) return delay;
         Direction face = hit.getDirection();
-        return RULE.beforeCountdown(delay, pos.getX(), pos.getY(), pos.getZ(),
+        int next = RULE.beforeCountdown(delay, pos.getX(), pos.getY(), pos.getZ(),
                 face.getStepX(), face.getStepY(), face.getStepZ());
+        // a composter takes one item after another on the same face, so the rule never adds a wait there
+        return player.level().getBlockState(pos).is(Blocks.COMPOSTER) ? Math.min(delay, next) : next;
     }
 
     private static void handleKey() {
