@@ -2,8 +2,10 @@ package gtnhqol.mishmash.forge;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
+import gtnhqol.mishmash.client.ConfigScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -35,6 +37,8 @@ public final class ForgeEntry {
             Mishmash.fastPlaceKey = new KeyMapping(Mishmash.KEY_FAST_PLACE, KeyConflictContext.IN_GAME,
                     InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), Mishmash.CATEGORY);
             modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(Mishmash.fastPlaceKey));
+            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+                    () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
         }
     }
 }

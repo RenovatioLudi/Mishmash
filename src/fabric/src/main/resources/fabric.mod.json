@@ -9,7 +9,8 @@
   "license": "${mod_license}",
   "environment": "client",
   "entrypoints": {
-    "client": ["gtnhqol.mishmash.fabric.FabricClient"]
+    "client": ["gtnhqol.mishmash.fabric.FabricClient"],
+    "modmenu": ["gtnhqol.mishmash.fabric.ModMenuEntry"]
   },
   "mixins": ["mishmash.mixins.json"],
   "depends": {

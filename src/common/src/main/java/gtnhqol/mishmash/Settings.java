@@ -8,7 +8,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
@@ -113,18 +115,42 @@ public final class Settings {
 
     public void setFastBlockPlacing(boolean on) {
         fastBlockPlacing = on;
-        save("fastBlockPlacing", on);
+        save(Map.of("fastBlockPlacing", String.valueOf(on)));
     }
 
     public void setShowConfirmExitWindow(boolean on) {
         showConfirmExitWindow = on;
-        save("showConfirmExitWindow", on);
+        save(Map.of("showConfirmExitWindow", String.valueOf(on)));
     }
 
-    /** Writes one setting back, leaving the rest of the file as the player had it. */
-    private void save(String key, boolean value) {
+    /** Every setting as text, in the file's order. */
+    public Map<String, String> values() {
+        Map<String, String> values = new LinkedHashMap<>();
+        for (String line : describe()) {
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            int equals = line.indexOf('=');
+            values.put(line.substring(0, equals), line.substring(equals + 1));
+        }
+        return values;
+    }
+
+    /**
+     * Takes new text for some settings and writes the ones that changed to the file. A number out of range is brought
+     * into it, and text that can't be read changes nothing.
+     */
+    public void change(Map<String, String> changes) {
+        Map<String, String> before = values();
+        Properties p = new Properties();
+        p.putAll(changes);
+        apply(p);
+        Map<String, String> changed = values();
+        changed.entrySet().removeIf(entry -> entry.getValue().equals(before.get(entry.getKey())));
+        if (!changed.isEmpty()) save(changed);
+    }
+
+    /** Writes some settings back, leaving the rest of the file as the player had it. */
+    private void save(Map<String, String> changed) {
         if (file == null) return;
-        Pattern line = Pattern.compile("^\\s*" + key + "(\\s*[=:].*|\\s+.*|\\s*)$");
         try {
             List<String> lines = new ArrayList<>();
             if (Files.exists(file)) {
@@ -132,14 +158,18 @@ public final class Settings {
             } else {
                 lines = describe();
             }
-            boolean found = false;
-            for (int i = 0; i < lines.size(); i++) {
-                if (line.matcher(lines.get(i)).matches()) {
-                    lines.set(i, key + "=" + value);
-                    found = true;
+            for (Map.Entry<String, String> setting : changed.entrySet()) {
+                String key = setting.getKey();
+                Pattern line = Pattern.compile("^\\s*" + key + "(\\s*[=:].*|\\s+.*|\\s*)$");
+                boolean found = false;
+                for (int i = 0; i < lines.size(); i++) {
+                    if (line.matcher(lines.get(i)).matches()) {
+                        lines.set(i, key + "=" + setting.getValue());
+                        found = true;
+                    }
                 }
+                if (!found) lines.add(key + "=" + setting.getValue());
             }
-            if (!found) lines.add(key + "=" + value);
             write(file, lines);
         } catch (IOException e) {
             warn.accept("Could not save " + file + ": " + e);

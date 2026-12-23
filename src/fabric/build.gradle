@@ -67,6 +67,12 @@ processResources {
 }
 //#endif
 
+// src/main/java/com/terraformersmc holds the two Mod Menu interfaces ModMenuEntry implements. Mod Menu brings the real
+// ones, so they stay out of the jar.
+tasks.named('jar') {
+    exclude 'com/terraformersmc/**'
+}
+
 processResources {
     var props = [
             mod_id               : mod_id,
