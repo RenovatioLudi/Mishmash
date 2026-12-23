@@ -4,5 +4,9 @@
   "key.fastBlockPlacing.enabled": "§f快速放置方块 §a已启用",
   "key.fastBlockPlacing.disabled": "§f快速放置方块 §c已禁用",
   "key.mishmash.category": "Mishmash",
-  "key.category.mishmash.main": "Mishmash"
+  "key.category.mishmash.main": "Mishmash",
+  "mishmash.confirmExit.title": "你确定要退出游戏吗？",
+  "mishmash.confirmExit.never": "不再提示",
+  "mishmash.reply.none": "还没有人向你发送私聊消息。",
+  "mishmash.reply.usage": "输入 /r <消息> 回复 %s。"
 }

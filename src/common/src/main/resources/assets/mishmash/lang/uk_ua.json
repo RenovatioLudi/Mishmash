@@ -4,5 +4,9 @@
   "key.fastBlockPlacing.enabled": "§fШвидке розміщення блоків §aУвімкнено",
   "key.fastBlockPlacing.disabled": "§fШвидке розміщення блоків §cВимкнено",
   "key.mishmash.category": "Mishmash",
-  "key.category.mishmash.main": "Mishmash"
+  "key.category.mishmash.main": "Mishmash",
+  "mishmash.confirmExit.title": "Ви справді хочете вийти з гри?",
+  "mishmash.confirmExit.never": "Більше не питати",
+  "mishmash.reply.none": "Вам ще ніхто не шепотів.",
+  "mishmash.reply.usage": "Введіть /r <повідомлення>, щоб відповісти гравцеві %s."
 }

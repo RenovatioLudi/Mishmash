@@ -4,5 +4,9 @@
   "key.fastBlockPlacing.enabled": "§f高速ブロック設置 §a有効",
   "key.fastBlockPlacing.disabled": "§f高速ブロック設置 §c無効",
   "key.mishmash.category": "Mishmash",
-  "key.category.mishmash.main": "Mishmash"
+  "key.category.mishmash.main": "Mishmash",
+  "mishmash.confirmExit.title": "本当にゲームを終了しますか？",
+  "mishmash.confirmExit.never": "今後表示しない",
+  "mishmash.reply.none": "まだ誰からもささやかれていません。",
+  "mishmash.reply.usage": "/r <メッセージ> で %s に返信します。"
 }

@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gtnhqol.mishmash.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ChatBackgroundMixin",
+    "ChatComponentMixin",
+    "CommandBoxAccessor",
+    "CommandListMixin",
+    "ConfirmExitMixin",
+    "CrosshairMixin",
+    "F1ToggleMixin",
+    "FastPlaceMixin",
+    "HandMixin",
+    "IrisHandMixin",
+    "LanPortMixin",
+    "LevelDeleteMixin",
+    "MusicMixin",
+    "OverlayAccessor",
+    "PotionParticlesMixin",
+    "ReplyCommandMixin",
+    "SoundOptionsMixin",
+    "VolumeCurveMixin",
+    "WhisperMixin",
+    "WindowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

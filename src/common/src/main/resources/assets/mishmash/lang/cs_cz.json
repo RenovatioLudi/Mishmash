@@ -4,5 +4,9 @@
   "key.fastBlockPlacing.enabled": "§fRychlá stavba bloků §azapnuta",
   "key.fastBlockPlacing.disabled": "§fRychlá stavba bloků §cvypnuta",
   "key.mishmash.category": "Mishmash",
-  "key.category.mishmash.main": "Mishmash"
+  "key.category.mishmash.main": "Mishmash",
+  "mishmash.confirmExit.title": "Opravdu chcete ukončit hru?",
+  "mishmash.confirmExit.never": "Už se neptat!",
+  "mishmash.reply.none": "Zatím vám nikdo nezašeptal.",
+  "mishmash.reply.usage": "Napište /r <zpráva> pro odpověď hráči %s."
 }

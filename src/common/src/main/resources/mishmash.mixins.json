@@ -6,6 +6,8 @@
   "client": [
     "ChatBackgroundMixin",
     "ChatComponentMixin",
+    "CommandListMixin",
+    "ConfirmExitMixin",
     "CrosshairMixin",
     "F1ToggleMixin",
     "FastPlaceMixin",
@@ -16,8 +18,11 @@
     "MusicMixin",
     "OverlayAccessor",
     "PotionParticlesMixin",
+    "ReplyCommandMixin",
     "SoundOptionsMixin",
-    "VolumeCurveMixin"
+    "VolumeCurveMixin",
+    "WhisperMixin",
+    "WindowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

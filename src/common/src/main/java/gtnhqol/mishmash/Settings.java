@@ -14,8 +14,9 @@ import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
 /**
- * The settings in config/mishmash.properties. The names are Hodgepodge's and the defaults are what a GT New Horizons
- * player sees. The file is read once at start; a value that can't be read falls back to its default.
+ * The settings in config/mishmash.properties. Where Hodgepodge has the setting, the name is Hodgepodge's and the default
+ * is what a GT New Horizons player sees. The file is read once at start; a value that can't be read falls back to its
+ * default.
  */
 public final class Settings {
 
@@ -35,8 +36,9 @@ public final class Settings {
     public int musicDelayMaxSeconds = 300;
     public boolean enableDefaultLanPort = true;
     public int defaultLanPort = 25565;
-
-    private static final Pattern FAST_PLACING_LINE = Pattern.compile("^\\s*fastBlockPlacing(\\s*[=:].*|\\s+.*|\\s*)$");
+    /** GT New Horizons' own name for it (its core mod, not Hodgepodge). */
+    public boolean showConfirmExitWindow = true;
+    public boolean replyCommand = true;
 
     private final Path file;
     private final Consumer<String> warn;
@@ -86,6 +88,8 @@ public final class Settings {
         musicDelayMaxSeconds = number(p, "musicDelayMaxSeconds", musicDelayMaxSeconds, 0, 3600);
         enableDefaultLanPort = bool(p, "enableDefaultLanPort", enableDefaultLanPort);
         defaultLanPort = number(p, "defaultLanPort", defaultLanPort, 0, 65535);
+        showConfirmExitWindow = bool(p, "showConfirmExitWindow", showConfirmExitWindow);
+        replyCommand = bool(p, "replyCommand", replyCommand);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -107,10 +111,20 @@ public final class Settings {
         }
     }
 
-    /** Changes the fast block placing toggle and writes it back, leaving the rest of the file as the player had it. */
     public void setFastBlockPlacing(boolean on) {
         fastBlockPlacing = on;
+        save("fastBlockPlacing", on);
+    }
+
+    public void setShowConfirmExitWindow(boolean on) {
+        showConfirmExitWindow = on;
+        save("showConfirmExitWindow", on);
+    }
+
+    /** Writes one setting back, leaving the rest of the file as the player had it. */
+    private void save(String key, boolean value) {
         if (file == null) return;
+        Pattern line = Pattern.compile("^\\s*" + key + "(\\s*[=:].*|\\s+.*|\\s*)$");
         try {
             List<String> lines = new ArrayList<>();
             if (Files.exists(file)) {
@@ -120,12 +134,12 @@ public final class Settings {
             }
             boolean found = false;
             for (int i = 0; i < lines.size(); i++) {
-                if (FAST_PLACING_LINE.matcher(lines.get(i)).matches()) {
-                    lines.set(i, "fastBlockPlacing=" + on);
+                if (line.matcher(lines.get(i)).matches()) {
+                    lines.set(i, key + "=" + value);
                     found = true;
                 }
             }
-            if (!found) lines.add("fastBlockPlacing=" + on);
+            if (!found) lines.add(key + "=" + value);
             write(file, lines);
         } catch (IOException e) {
             warn.accept("Could not save " + file + ": " + e);
@@ -177,7 +191,14 @@ public final class Settings {
                 "# Open to LAN uses this port when it is free.",
                 "enableDefaultLanPort=" + enableDefaultLanPort,
                 "# 0-65535, 0 for a random port as in vanilla.",
-                "defaultLanPort=" + defaultLanPort));
+                "defaultLanPort=" + defaultLanPort,
+                "",
+                "# Ask before the game closes. \"Don't Show Again!\" sets this to false. Turn it off if another mod",
+                "# already asks.",
+                "showConfirmExitWindow=" + showConfirmExitWindow,
+                "",
+                "# /r <message> replies to the last player who whispered to you, where nothing else provides /r.",
+                "replyCommand=" + replyCommand));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {

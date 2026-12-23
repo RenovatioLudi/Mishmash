@@ -4,5 +4,9 @@
   "key.fastBlockPlacing.enabled": "§fБыстрое размещение блоков §aВключено",
   "key.fastBlockPlacing.disabled": "§fБыстрое размещение блоков §cОтключено",
   "key.mishmash.category": "Mishmash",
-  "key.category.mishmash.main": "Mishmash"
+  "key.category.mishmash.main": "Mishmash",
+  "mishmash.confirmExit.title": "Вы действительно хотите выйти из игры?",
+  "mishmash.confirmExit.never": "Больше не спрашивать",
+  "mishmash.reply.none": "Вам ещё никто не шептал.",
+  "mishmash.reply.usage": "Введите /r <сообщение>, чтобы ответить игроку %s."
 }
