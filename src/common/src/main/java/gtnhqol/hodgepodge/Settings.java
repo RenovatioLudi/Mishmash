@@ -25,6 +25,7 @@ public final class Settings {
     public int chatLength = 8191;
     public boolean transparentChat = true;
     public boolean reloadSoundsButton = true;
+    public boolean logarithmicVolumeControl = true;
     public boolean hideCrosshairInGui = true;
     public boolean f1ShowHand = false;
     public boolean fastBlockPlacing = false;
@@ -75,6 +76,7 @@ public final class Settings {
         chatLength = number(p, "chatLength", chatLength, 100, 32767);
         transparentChat = bool(p, "transparentChat", transparentChat);
         reloadSoundsButton = bool(p, "reloadSoundsButton", reloadSoundsButton);
+        logarithmicVolumeControl = bool(p, "logarithmicVolumeControl", logarithmicVolumeControl);
         hideCrosshairInGui = bool(p, "hideCrosshairInGui", hideCrosshairInGui);
         f1ShowHand = bool(p, "f1ShowHand", f1ShowHand);
         fastBlockPlacing = bool(p, "fastBlockPlacing", fastBlockPlacing);
@@ -149,6 +151,10 @@ public final class Settings {
                 "",
                 "# A Refresh Sounds button under Music & Sounds.",
                 "reloadSoundsButton=" + reloadSoundsButton,
+                "",
+                "# The Master Volume slider on a squared curve, so it works over its whole length. Turn off if another",
+                "# mod already curves the volume.",
+                "logarithmicVolumeControl=" + logarithmicVolumeControl,
                 "",
                 "# No crosshair while a screen other than chat is open.",
                 "hideCrosshairInGui=" + hideCrosshairInGui,

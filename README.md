@@ -1,6 +1,6 @@
 # Hodgepodge Modern
 
-Ten small quality of life tweaks from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge), for
+Eleven small quality of life tweaks from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge), for
 Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 (NeoForge, Fabric). Client only: nothing is
 needed on a server. Not affiliated with the GTNH team.
 
@@ -13,6 +13,8 @@ Defaults are what a GT New Horizons player sees.
 - While chat is closed, the lines have no dark box behind them.
 - Options > Music & Sounds has a "Refresh Sounds" button that restarts the sound system, for when sound stops
   working or a headset was plugged in.
+- The Master Volume slider follows a squared curve, so half way sounds clearly quieter. The other sliders are as
+  before.
 - No crosshair while a screen is open (the chat screen still has it).
 - The particles of your own potion effects are not drawn.
 - The next music track comes 5 seconds to 5 minutes after the last one, instead of 10 to 20 minutes. Menu, credits and
@@ -34,6 +36,11 @@ off there, and the numbers above can be changed. The file is read when the game 
 - On 1.21.1 and newer, chat shows the history of the world or server you are in, in place of the game's own list of
   recent commands.
 - Fast block placing places blocks faster than the game normally does. Check a server's rules before using it there.
+
+## Credits
+Based on [Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge) by mitchej123 and the GT New Horizons Team. The
+tweaks, their setting names, their translations and the history file naming come from it. Changed in December 2026:
+rewritten for Minecraft 1.20.1 and newer.
 
 ## Building
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.

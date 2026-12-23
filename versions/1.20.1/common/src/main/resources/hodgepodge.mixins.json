@@ -17,7 +17,8 @@
     "MusicMixin",
     "OverlayAccessor",
     "PotionParticlesMixin",
-    "SoundOptionsMixin"
+    "SoundOptionsMixin",
+    "VolumeCurveMixin"
   ],
   "injectors": {
     "defaultRequire": 1
