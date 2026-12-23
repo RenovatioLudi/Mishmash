@@ -32,8 +32,9 @@ public final class Overlays {
     public static void render(DebugRenderer renderers, PoseStack pose, MultiBufferSource.BufferSource buffers,
             double x, double y, double z) {
         Minecraft mc = Minecraft.getInstance();
-        if (!F3.panelsOn() || mc.level == null) return;
-        boolean allowed = !mc.showOnlyReducedInfo();
+        if (mc.level == null) return;
+        // with the panels off, what the list had switched on is switched off again
+        boolean allowed = F3.panelsOn() && !mc.showOnlyReducedInfo();
         try {
             applySwitches(mc, renderers, allowed);
             if (!allowed) return;

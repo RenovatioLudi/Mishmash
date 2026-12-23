@@ -32,9 +32,8 @@ public abstract class DebugKeysMixin {
         if (!F3.panelsOn() || minecraft.player == null || !cir.getReturnValue()) return;
         if (key == 'B') {
             Overlays.follow(EntryId.ENTITY_HITBOXES, minecraft.getEntityRenderDispatcher().shouldRenderHitBoxes());
-        } else if (key == 'G') {
-            Overlays.follow(EntryId.CHUNK_BORDERS,
-                    ((DebugRendererAccessor) minecraft.debugRenderer).mishmash$chunkBorders());
+        } else if (key == 'G' && (Object) minecraft.debugRenderer instanceof DebugRendererAccessor renderers) {
+            Overlays.follow(EntryId.CHUNK_BORDERS, renderers.mishmash$chunkBorders());
         }
     }
 }

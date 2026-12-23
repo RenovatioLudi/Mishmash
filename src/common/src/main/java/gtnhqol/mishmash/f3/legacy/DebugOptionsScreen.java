@@ -252,7 +252,9 @@ public final class DebugOptionsScreen extends Screen {
     }
 
     private void keepF3Release(boolean keep) {
-        ((KeyboardHandlerAccessor) minecraft.keyboardHandler).mishmash$setHandledDebugKey(keep);
+        if ((Object) minecraft.keyboardHandler instanceof KeyboardHandlerAccessor keyboard) {
+            keyboard.mishmash$setHandledDebugKey(keep);
+        }
     }
 
     @Override

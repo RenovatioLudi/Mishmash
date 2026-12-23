@@ -44,7 +44,8 @@ public final class StyledText {
      */
     public static Boolean iterate(String text, int start, Style current, Style reset, FormattedCharSink sink) {
         Settings settings = Mishmash.settings;
-        if (!settings.styledText || readingAsTyped == Thread.currentThread()) return null;
+        // the second test is for a game where the Style mixin did not apply
+        if (!settings.styledText || !((Object) current instanceof StyleFx) || readingAsTyped == Thread.currentThread()) return null;
         TextFx carried = StyleFx.of(current);
         if (carried == null && !TextCodes.needsParsing(text, start, settings.textAmpersandCodes)) return null;
         TextCodes.Options codes = new TextCodes.Options(settings.textAmpersandCodes, settings.textRgbColors,
