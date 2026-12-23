@@ -35,6 +35,10 @@ Defaults are what a GT New Horizons player sees.
 - `/r <message>` replies to the last player who whispered to you, on servers and mods that have no `/r` of their own.
 - In the multiplayer screen, the list over a server's player count shows each player's face. It is fetched from
   Mojang, so a player with a default skin or on an offline server has none.
+- Colour and effect codes typed with `&` work as they do in GT New Horizons; see "Text codes" below.
+- Before 26.4, the F3 screen is drawn as titled panels; see "F3 screen" below.
+- Menu blur (off at first, 1.20.1 only): the world behind an open menu is blurred, with a lighter shade over it. Newer
+  versions of the game blur menus themselves.
 
 ## Use keys
 | Key | What it does |
@@ -75,6 +79,34 @@ Each aid can be turned off. The keys use ordinary inventory clicks, so the serve
 - If you move the items by hand before they are swapped back, they stay where you put them or trade places.
 - Quitting while eating or drinking leaves the two items swapped.
 
+## Text codes
+The codes work wherever the game shows formatted text, such as chat, item names and signs. Text boxes show them as
+typed while you edit.
+
+| Code | Effect |
+|---|---|
+| `&0` to `&f`, `&k` to `&o`, `&r` | The game's own colours and styles |
+| `&#FF8800` | Any colour |
+| `&g&#FF0000&#0000FF` | A gradient from the first colour to the second |
+| `&q` | Rainbow |
+| `&z` | Wave |
+| `&v` | Upside down |
+| `&u`, `&u&#00FF00` | Text shadow, or a shadow in that colour |
+
+Write `\&` for a plain `&` that would otherwise be read as a code, as in `R\&D`. Each effect has its own setting. Other
+players see the effects only if they have Mishmash too; without it they see the codes.
+
+## F3 screen
+On 1.20.1 to 26.3 the F3 text is sorted into panels (Position, Rendering, Memory, Looking At Block and so on), laid out
+as Angelica does in GT New Horizons, which follows Minecraft 26.4's own screen. 26.4 already looks like that, so
+nothing changes there.
+
+1.20.1 and 1.21.1 also get what later versions have on F3 + F6: a list where each entry is off, shown with F3, or
+always shown, and world overlays such as block light levels, the heightmap and collision boxes. The list has an "F3
+Text Size" button; lower it if the panels do not fit your window.
+
+If [F3-Backport](https://github.com/IanMods/F3-Backport) is installed, Mishmash leaves the F3 screen to it.
+
 ## Settings
 Every feature can be turned off, and the numbers above can be changed. Use the "Config" button in the mod list
 (NeoForge and Forge) or in [Mod Menu](https://modrinth.com/mod/modmenu) (Fabric), or edit
@@ -110,6 +142,10 @@ chose, Torch Aid leaves usable blocks alone, and the Place Torch key is new.
 
 The question before closing follows the one in GT New Horizons' core mod
 ([NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod)), written again for modern Minecraft.
+
+The text codes, the F3 panels and the menu blur are based on
+[Angelica](https://github.com/GTNewHorizons/Angelica) by the GT New Horizons Team (LGPL-3.0). The menu blur there is
+based on [Blur](https://github.com/tterrag1098/Blur) by tterrag (MIT).
 
 ## Building
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
