@@ -11,7 +11,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 credits="Based on Hodgepodge by mitchej123 and the GT New Horizons Team"
 description='''
-Small quality of life tweaks from GT New Horizons' Hodgepodge, ported by ${mod_authors}. Not affiliated with the GTNH team.
+Small quality of life features, most of them from GT New Horizons' Hodgepodge, ported by ${mod_authors}. Not affiliated with the GTNH team.
 '''
 
 [[dependencies.${mod_id}]]

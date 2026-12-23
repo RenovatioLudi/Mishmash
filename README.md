@@ -1,8 +1,8 @@
 # Mishmash
 
-Eleven small quality of life tweaks from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge), for
-Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 (NeoForge, Fabric). Client only: nothing is
-needed on a server. Not affiliated with the GTNH team.
+Small quality of life features in one mod, for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and
+26.4 (NeoForge, Fabric). Most come from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge).
+Client only: nothing is needed on a server. Not affiliated with the GTNH team.
 
 ## What it does
 Defaults are what a GT New Horizons player sees.
@@ -24,10 +24,14 @@ Defaults are what a GT New Horizons player sees.
   the usual wait. Holding still places just one. Bind a key under Controls > Mishmash to switch it on and off.
 - F1 keeps the hand (off at first): F1 then goes from everything shown, to no HUD with the held item, to no HUD and
   no item, and back.
+- Closing the game, from the window or with "Quit Game", asks first. "Don't Show Again!" quits and stops asking.
+- `/r <message>` replies to the last player who whispered to you, on servers and mods that have no `/r` of their own.
 
 ## Settings
-`config/mishmash.properties` is written on the first start, with a comment on each setting. Every tweak can be turned
-off there, and the numbers above can be changed. The file is read when the game starts.
+Every feature can be turned off, and the numbers above can be changed. Use the "Config" button in the mod list
+(NeoForge and Forge) or in [Mod Menu](https://modrinth.com/mod/modmenu) (Fabric), or edit
+`config/mishmash.properties`, which is written on the first start with a comment on each setting. The file is read
+when the game starts. The config screen is in English only.
 
 ## Good to know
 - History files have the same names as Hodgepodge's on 1.7.10, so you can copy `localdata/command_history/` across.
@@ -39,8 +43,11 @@ off there, and the numbers above can be changed. The file is read when the game 
 
 ## Credits
 Based on [Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge) by mitchej123 and the GT New Horizons Team. The
-tweaks, their setting names, their translations and the history file naming come from it. Changed in December 2026:
-rewritten for Minecraft 1.20.1 and newer.
+first eleven features above, their setting names, their translations and the history file naming come from it.
+Changed in December 2026: rewritten for Minecraft 1.20.1 and newer.
+
+The question before closing follows the one in GT New Horizons' core mod
+([NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod)), written again for modern Minecraft.
 
 ## Building
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
