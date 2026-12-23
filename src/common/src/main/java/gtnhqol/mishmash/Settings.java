@@ -60,6 +60,25 @@ public final class Settings {
     public boolean prioritizeFoodInHotbar = false;
     public boolean usePvpSoup = false;
     public boolean torchAidKeepsToolActions = true;
+    // from GT New Horizons' Angelica
+    public boolean styledText = true;
+    public boolean textAmpersandCodes = true;
+    public boolean textRgbColors = true;
+    public boolean textGradients = true;
+    public boolean textRainbow = true;
+    public boolean textWave = true;
+    public boolean textUpsideDown = true;
+    public boolean textShadow = true;
+    public int textWaveAmplitude = 2;
+    public boolean f3Screen = true;
+    public int f3Scale = -1;
+    public boolean menuBlur = false;
+    public int menuBlurRadius = 12;
+    public int menuBlurFadeTime = 200;
+    public String menuBlurExcludedScreens = "net.minecraft.client.gui.screens.ChatScreen,"
+            + "net.minecraft.client.gui.screens.InBedChatScreen";
+    public String menuBlurGradientTopColor = "75000000";
+    public String menuBlurGradientBottomColor = "75000000";
 
     private final Path file;
     private final Consumer<String> warn;
@@ -127,6 +146,23 @@ public final class Settings {
         prioritizeFoodInHotbar = bool(p, "prioritizeFoodInHotbar", prioritizeFoodInHotbar);
         usePvpSoup = bool(p, "usePvpSoup", usePvpSoup);
         torchAidKeepsToolActions = bool(p, "torchAidKeepsToolActions", torchAidKeepsToolActions);
+        styledText = bool(p, "styledText", styledText);
+        textAmpersandCodes = bool(p, "textAmpersandCodes", textAmpersandCodes);
+        textRgbColors = bool(p, "textRgbColors", textRgbColors);
+        textGradients = bool(p, "textGradients", textGradients);
+        textRainbow = bool(p, "textRainbow", textRainbow);
+        textWave = bool(p, "textWave", textWave);
+        textUpsideDown = bool(p, "textUpsideDown", textUpsideDown);
+        textShadow = bool(p, "textShadow", textShadow);
+        textWaveAmplitude = number(p, "textWaveAmplitude", textWaveAmplitude, 1, 8);
+        f3Screen = bool(p, "f3Screen", f3Screen);
+        f3Scale = number(p, "f3Scale", f3Scale, -1, 16);
+        menuBlur = bool(p, "menuBlur", menuBlur);
+        menuBlurRadius = number(p, "menuBlurRadius", menuBlurRadius, 1, 100);
+        menuBlurFadeTime = number(p, "menuBlurFadeTime", menuBlurFadeTime, 0, 2000);
+        menuBlurExcludedScreens = p.getProperty("menuBlurExcludedScreens", menuBlurExcludedScreens).trim();
+        menuBlurGradientTopColor = p.getProperty("menuBlurGradientTopColor", menuBlurGradientTopColor).trim();
+        menuBlurGradientBottomColor = p.getProperty("menuBlurGradientBottomColor", menuBlurGradientBottomColor).trim();
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -156,6 +192,11 @@ public final class Settings {
     public void setShowConfirmExitWindow(boolean on) {
         showConfirmExitWindow = on;
         save(Map.of("showConfirmExitWindow", String.valueOf(on)));
+    }
+
+    public void setF3Scale(int scale) {
+        f3Scale = scale;
+        save(Map.of("f3Scale", String.valueOf(scale)));
     }
 
     /** Every setting as text, in the file's order. */
@@ -302,7 +343,39 @@ public final class Settings {
                 "usePvpSoup=" + usePvpSoup,
                 "# An axe still strips logs and a shovel still makes paths; Torch Aid only acts where the tool would not.",
                 "# false: Torch Aid places a torch there too.",
-                "torchAidKeepsToolActions=" + torchAidKeepsToolActions));
+                "torchAidKeepsToolActions=" + torchAidKeepsToolActions,
+                "",
+                "# Colour and effect codes as players type them in GT New Horizons: &0-&f, &k-&o, &r, &#RRGGBB,",
+                "# &g&#RRGGBB&#RRGGBB (gradient), &q (rainbow), &z (wave), &v (upside down), &u or &u&#RRGGBB (shadow).",
+                "# \\& is a plain &.",
+                "styledText=" + styledText,
+                "# Read & codes; off leaves only the codes written with a section sign.",
+                "textAmpersandCodes=" + textAmpersandCodes,
+                "textRgbColors=" + textRgbColors,
+                "textGradients=" + textGradients,
+                "textRainbow=" + textRainbow,
+                "textWave=" + textWave,
+                "textUpsideDown=" + textUpsideDown,
+                "textShadow=" + textShadow,
+                "# How far waving text moves (1-8).",
+                "textWaveAmplitude=" + textWaveAmplitude,
+                "",
+                "# The F3 screen as titled panels, where the game doesn't have them already (before 26.4).",
+                "f3Screen=" + f3Screen,
+                "# Size of the F3 text: -1 as your GUI scale, 0 half the largest that fits, 1-16 that size. Never",
+                "# larger than your GUI scale.",
+                "f3Scale=" + f3Scale,
+                "",
+                "# Blur the world behind open menus (1.20.1 only; the game does this itself from 1.21).",
+                "menuBlur=" + menuBlur,
+                "# Strength in pixels (1-100) and fade-in time in milliseconds (0-2000).",
+                "menuBlurRadius=" + menuBlurRadius,
+                "menuBlurFadeTime=" + menuBlurFadeTime,
+                "# Screen classes that are never blurred, separated by commas.",
+                "menuBlurExcludedScreens=" + menuBlurExcludedScreens,
+                "# The background gradient while blurring, as AARRGGBB.",
+                "menuBlurGradientTopColor=" + menuBlurGradientTopColor,
+                "menuBlurGradientBottomColor=" + menuBlurGradientBottomColor));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {

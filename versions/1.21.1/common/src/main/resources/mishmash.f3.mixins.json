@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnhqol.mishmash.f3.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CrosshairEntryMixin",
+    "DebugKeysMixin",
+    "DebugRendererAccessor",
+    "LinesMixin",
+    "OverlayInvoker",
+    "WorldOverlaysMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

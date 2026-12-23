@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnhqol.mishmash.text.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "DeferredFlipMixin",
+    "GlyphEffectsMixin",
+    "GlyphFlipMixin",
+    "StringDecomposerMixin",
+    "StyleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
