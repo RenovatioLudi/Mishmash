@@ -134,7 +134,7 @@
   "mishmash.option.f3Screen": "F3 panels",
   "mishmash.option.f3Screen.tooltip": "Shows the F3 screen as titled panels.",
   "mishmash.option.f3Scale": "F3 text size",
-  "mishmash.option.f3Scale.tooltip": "-1 matches your GUI scale, 0 is half the largest that fits, 1-16 is that size.",
+  "mishmash.option.f3Scale.tooltip": "-1 matches your GUI scale, 0 is half the largest that fits, 1-16 is that size. From 26.3 the game's own setting applies.",
   "mishmash.option.menuBlur": "Menu blur",
   "mishmash.option.menuBlur.tooltip": "Blurs the world behind open menus. Only on 1.20.1; newer versions have their own.",
   "mishmash.option.menuBlurRadius": "Blur strength",

@@ -18,6 +18,7 @@ public final class Sheet {
     private final Layout layout = new Layout();
     private int lastWidth;
     private int lastHeight;
+    private boolean lastOneColumn;
 
     public Contents panel(Panel panel) {
         return panels.computeIfAbsent(panel, Contents::new);
@@ -43,9 +44,25 @@ public final class Sheet {
         float factor = scale / (float) guiScale;
         int width = Math.round(mc.getWindow().getGuiScaledWidth() / factor);
         int height = Math.round(mc.getWindow().getGuiScaledHeight() / factor);
-        boolean resized = width != lastWidth || height != lastHeight;
+        place(canvas, width, height, factor, leftReserve, rightReserve, oneColumn);
+    }
+
+    //#if >=26.3
+    /** For a screen the game has already scaled to its own F3 text size, {@code width} by {@code height} units. */
+    public void drawScaled(Canvas canvas, int width, int height, int leftReserve, int rightReserve,
+            boolean oneColumn) {
+        place(canvas, width, height, 1F, leftReserve, rightReserve, oneColumn);
+    }
+    //#endif
+
+    private void place(Canvas canvas, int width, int height, float factor, int leftReserve, int rightReserve,
+            boolean oneColumn) {
+        Minecraft mc = Minecraft.getInstance();
+        // switching between F3 and the always-shown entries also drops the held panel sizes
+        boolean resized = width != lastWidth || height != lastHeight || oneColumn != lastOneColumn;
         lastWidth = width;
         lastHeight = height;
+        lastOneColumn = oneColumn;
 
         int tick = (int) (System.nanoTime() / 50_000_000L);
         shown.clear();
@@ -71,7 +88,7 @@ public final class Sheet {
         layout.assign(heights, homes, priority, height - Math.round(leftReserve / factor),
                 height - Math.round(rightReserve / factor), oneColumn, sides, tops);
 
-        if (scale != guiScale) canvas.push(factor);
+        if (factor != 1F) canvas.push(factor);
         int[] lefts = new int[count];
         for (int i = 0; i < count; i++) {
             if (sides[i] < 0) continue;
@@ -81,6 +98,6 @@ public final class Sheet {
         for (int i = 0; i < count; i++) {
             if (sides[i] >= 0) shown.get(i).drawText(canvas, mc.font, lefts[i], tops[i]);
         }
-        if (scale != guiScale) canvas.pop();
+        if (factor != 1F) canvas.pop();
     }
 }

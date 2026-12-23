@@ -69,7 +69,7 @@ public final class Settings {
     public boolean textWave = true;
     public boolean textUpsideDown = true;
     public boolean textShadow = true;
-    public int textWaveAmplitude = 2;
+    public double textWaveAmplitude = 2;
     public boolean f3Screen = true;
     public int f3Scale = -1;
     public boolean menuBlur = false;
@@ -154,7 +154,7 @@ public final class Settings {
         textWave = bool(p, "textWave", textWave);
         textUpsideDown = bool(p, "textUpsideDown", textUpsideDown);
         textShadow = bool(p, "textShadow", textShadow);
-        textWaveAmplitude = number(p, "textWaveAmplitude", textWaveAmplitude, 1, 8);
+        textWaveAmplitude = decimal(p, "textWaveAmplitude", textWaveAmplitude, 1, 8);
         f3Screen = bool(p, "f3Screen", f3Screen);
         f3Scale = number(p, "f3Scale", f3Scale, -1, 16);
         menuBlur = bool(p, "menuBlur", menuBlur);
@@ -172,6 +172,17 @@ public final class Settings {
         if (value.equalsIgnoreCase("true")) return true;
         if (value.equalsIgnoreCase("false")) return false;
         return fallback;
+    }
+
+    private static double decimal(Properties p, String key, double fallback, double min, double max) {
+        String value = p.getProperty(key);
+        if (value == null) return fallback;
+        try {
+            double number = Double.parseDouble(value.trim());
+            return Double.isNaN(number) ? fallback : Math.max(min, Math.min(max, number));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     private static int number(Properties p, String key, int fallback, int min, int max) {
@@ -363,7 +374,7 @@ public final class Settings {
                 "# The F3 screen as titled panels, where the game doesn't have them already (before 26.4).",
                 "f3Screen=" + f3Screen,
                 "# Size of the F3 text: -1 as your GUI scale, 0 half the largest that fits, 1-16 that size. Never",
-                "# larger than your GUI scale.",
+                "# larger than your GUI scale. From 26.3 the game has its own setting, which applies instead.",
                 "f3Scale=" + f3Scale,
                 "",
                 "# Blur the world behind open menus (1.20.1 only; the game does this itself from 1.21).",

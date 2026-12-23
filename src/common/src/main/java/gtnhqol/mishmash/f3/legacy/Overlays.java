@@ -15,6 +15,8 @@ import net.minecraft.world.level.LightLayer;
  */
 public final class Overlays {
 
+    private static final int MAX_LABELS = 4096;
+
     private static boolean hitboxes;
     private static boolean borders;
     private static boolean sections;
@@ -42,11 +44,11 @@ public final class Overlays {
                 renderers.supportBlockRenderer.render(pose, buffers, x, y, z);
             }
             if (on(EntryId.VISUALIZE_SOLID_FACES)) renderers.solidFaceRenderer.render(pose, buffers, x, y, z);
-            if (on(EntryId.VISUALIZE_SKY_LIGHT_LEVELS)) renderers.lightDebugRenderer.render(pose, buffers, x, y, z);
+            if (on(EntryId.VISUALIZE_SKY_LIGHT_LEVELS)) lightLevels(mc, pose, buffers, true);
             if (on(EntryId.VISUALIZE_SKY_LIGHT_SECTIONS)) {
                 renderers.skyLightSectionDebugRenderer.render(pose, buffers, x, y, z);
             }
-            if (on(EntryId.VISUALIZE_BLOCK_LIGHT_LEVELS)) blockLight(mc, pose, buffers);
+            if (on(EntryId.VISUALIZE_BLOCK_LIGHT_LEVELS)) lightLevels(mc, pose, buffers, false);
         } catch (Exception e) {
             F3.disable(e);
         }
@@ -81,19 +83,26 @@ public final class Overlays {
     public static void follow(EntryId id, boolean nowOn) {
         if (id == EntryId.ENTITY_HITBOXES) hitboxes = nowOn;
         else borders = nowOn;
-        LegacyF3.entries().set(id.id, nowOn ? EntryList.Status.ALWAYS_ON : EntryList.Status.NEVER);
+        LegacyF3.entries().override(id.id, nowOn ? EntryList.Status.ALWAYS_ON : EntryList.Status.NEVER);
     }
 
-    /** Block light over the blocks around the player, as the game's sky light overlay shows sky light. */
-    private static void blockLight(Minecraft mc, PoseStack pose, MultiBufferSource buffers) {
-        if (mc.player == null) return;
-        BlockPos centre = mc.player.blockPosition();
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-10, -10, -10), centre.offset(10, 10, 10))) {
-            int light = mc.level.getBrightness(LightLayer.BLOCK, pos);
-            if (light <= 0 || mc.level.getBlockState(pos).canOcclude()) continue;
-            int colour = 0xFF0000 | (int) (255 * light / 15F) << 8;
+    /**
+     * Light levels as numbers over the nearest blocks, in Angelica's colours. Sky light is listed where it is less than
+     * full, block light where there is any.
+     */
+    private static void lightLevels(Minecraft mc, PoseStack pose, MultiBufferSource buffers, boolean sky) {
+        if (mc.player == null || sky && !mc.level.dimensionType().hasSkyLight()) return;
+        int unlit = sky ? 15 : 0;
+        int left = MAX_LABELS;
+        for (BlockPos pos : BlockPos.withinManhattan(mc.player.blockPosition(), 10, 10, 10)) {
+            int light = mc.level.getBrightness(sky ? LightLayer.SKY : LightLayer.BLOCK, pos);
+            if (light == unlit || mc.level.getBlockState(pos).isSolidRender(mc.level, pos)) continue;
+            float level = light / 15F;
+            int colour = sky ? 0x0000FF | Math.round(255 * level) << 8
+                    : 0xAA0000 + (Math.round(0x55 * level) << 16) | Math.round(255 * level) << 8;
             DebugRenderer.renderFloatingText(pose, buffers, String.valueOf(light), pos.getX() + 0.5,
-                    pos.getY() + 0.25, pos.getZ() + 0.5, 0xFF000000 | colour);
+                    pos.getY() + (sky ? 0.25 : 0.5), pos.getZ() + 0.5, 0xFF000000 | colour);
+            if (--left == 0) return;
         }
     }
 }

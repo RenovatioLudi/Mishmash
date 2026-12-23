@@ -1,7 +1,9 @@
 package gtnhqol.mishmash.f3.legacy;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.f3.api.DebugScreenApi;
+import gtnhqol.mishmash.f3.mixin.KeyboardHandlerAccessor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -22,6 +24,11 @@ public final class DebugOptionsScreen extends Screen {
     private static final int ROW_WIDTH = 350;
     private static final int ROW_HEIGHT = 20;
     private static final int BUTTON_WIDTH = 60;
+    private static final int BUTTON_GAP = 2;
+    private static final int CHOICES_WIDTH = BUTTON_WIDTH * 3 + BUTTON_GAP * 2;
+    private static final int ARROW_WIDTH = 20;
+    private static final int FOOTER_BUTTON = 120;
+    private static final String TEXT_SIZE = "f3_text_size";
     private static final int WARNING = -2142128;
     private static final int UNSELECTED = -4539718;
 
@@ -57,19 +64,20 @@ public final class DebugOptionsScreen extends Screen {
         setInitialFocus(search);
 
         profileButtons.clear();
-        int x = (width - (120 + 8 + 120 + 8 + 60)) / 2;
-        int y = height - FOOTER + (FOOTER - 20) / 2;
+        int x = (width - (FOOTER_BUTTON * 3 + 4 * 2)) / 2;
+        int y = height - 26;
         for (EntryList.Profile profile : EntryList.Profile.values()) {
             Button button = Button.builder(
                     Component.translatable("mishmash.f3.options.profile." + profile.name().toLowerCase(Locale.ROOT)),
                     pressed -> {
                         LegacyF3.entries().load(profile);
                         refresh();
-                    }).bounds(x, y, 120, 20).build();
+                    }).bounds(x, y, FOOTER_BUTTON, 20).build();
             profileButtons.add(addRenderableWidget(button));
-            x += 128;
+            x += FOOTER_BUTTON + 4;
         }
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, pressed -> onClose()).bounds(x, y, 60, 20).build());
+        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, pressed -> onClose())
+                .bounds(x, y, FOOTER_BUTTON, 20).build());
         rebuild();
     }
 
@@ -84,18 +92,22 @@ public final class DebugOptionsScreen extends Screen {
         for (DebugScreenApi.Registered mod : DebugScreenApi.entries()) text.add(mod.id());
         category("mishmash.f3.options.category.text", text, wanted);
         category("mishmash.f3.options.category.renderer", overlays, wanted);
-        if ("f3_text_size".contains(wanted)) {
+        if (TEXT_SIZE.contains(wanted)) {
             rows.add(new Row(Component.translatable("mishmash.f3.options.category.layout"), null, List.of()));
-            Button size = Button.builder(sizeName(), pressed -> {
-                int most = (int) minecraft.getWindow().getGuiScale();
-                int now = Mishmash.settings.f3Scale;
-                Mishmash.settings.setF3Scale(now >= most ? -1 : now + 1);
-                pressed.setMessage(sizeName());
-            }).bounds(0, 0, BUTTON_WIDTH * 2, 16).build();
-            rows.add(new Row(Component.translatable("mishmash.f3.options.text_size"), "f3_text_size", List.of(size)));
+            List<Button> arrows = List.of(arrow("<", -1), arrow(">", 1));
+            rows.add(new Row(Component.translatable("mishmash.f3.options.text_size"), TEXT_SIZE, arrows));
         }
         refresh();
         scroll = Mth.clamp(scroll, 0, maxScroll());
+    }
+
+    private Button arrow(String text, int step) {
+        return Button.builder(Component.literal(text), pressed -> {
+            int most = (int) minecraft.getWindow().getGuiScale();
+            // from "match the game" through "auto" to the GUI scale in use, and round again
+            int next = Mth.clamp(Mishmash.settings.f3Scale, -1, most) + step;
+            Mishmash.settings.setF3Scale(next > most ? -1 : next < -1 ? most : next);
+        }).bounds(0, 0, ARROW_WIDTH, 16).build();
     }
 
     private static Component sizeName() {
@@ -114,7 +126,7 @@ public final class DebugOptionsScreen extends Screen {
                 headed = true;
             }
             List<Button> buttons = new ArrayList<>();
-            for (EntryList.Status status : EntryList.Status.values()) {
+            for (EntryList.Status status : choices(id)) {
                 buttons.add(Button.builder(Component.empty(), pressed -> {
                     LegacyF3.entries().set(id, status);
                     refresh();
@@ -124,15 +136,24 @@ public final class DebugOptionsScreen extends Screen {
         }
     }
 
+    private static List<EntryList.Status> choices(String id) {
+        for (EntryId entry : EntryId.values()) {
+            if (entry.id.equals(id) && !entry.supportsAlways()) {
+                return List.of(EntryList.Status.NEVER, EntryList.Status.IN_OVERLAY);
+            }
+        }
+        return List.of(EntryList.Status.values());
+    }
+
     private void refresh() {
         EntryList list = LegacyF3.entries();
         for (int i = 0; i < profileButtons.size(); i++) {
             profileButtons.get(i).active = list.profile() != EntryList.Profile.values()[i];
         }
         for (Row row : rows) {
-            if (row.buttons().size() != 3) continue;
+            if (row.id() == null || TEXT_SIZE.equals(row.id())) continue;
             EntryList.Status current = list.status(row.id());
-            for (EntryList.Status status : EntryList.Status.values()) {
+            for (EntryList.Status status : choices(row.id())) {
                 Button button = row.buttons().get(status.ordinal());
                 boolean chosen = status == current;
                 int colour = !chosen ? UNSELECTED : switch (status) {
@@ -179,11 +200,13 @@ public final class DebugOptionsScreen extends Screen {
             Row row = rows.get(i);
             int top = HEADER + 4 + i * ROW_HEIGHT - (int) scroll;
             boolean visible = top + ROW_HEIGHT > HEADER && top < bottom;
-            int x = left + ROW_WIDTH - 2;
-            for (int b = row.buttons().size() - 1; b >= 0; b--) {
+            int choicesLeft = left + ROW_WIDTH - 2 - CHOICES_WIDTH;
+            boolean textSize = TEXT_SIZE.equals(row.id());
+            for (int b = 0; b < row.buttons().size(); b++) {
                 Button button = row.buttons().get(b);
-                x -= button.getWidth();
-                button.setX(x);
+                // an entry without "Always" leaves that column empty; the arrows sit at both ends
+                button.setX(textSize ? choicesLeft + b * (CHOICES_WIDTH - ARROW_WIDTH)
+                        : choicesLeft + b * (BUTTON_WIDTH + BUTTON_GAP));
                 button.setY(top + 2);
                 button.visible = visible;
                 if (visible) button.render(graphics, mouseX, inList ? mouseY : -1, partialTick);
@@ -193,6 +216,9 @@ public final class DebugOptionsScreen extends Screen {
                 graphics.drawCenteredString(font, row.label(), width / 2, top + 7, -1);
             } else {
                 graphics.drawString(font, row.label(), left + 2, top + 7, -1);
+            }
+            if (textSize) {
+                graphics.drawCenteredString(font, sizeName(), choicesLeft + CHOICES_WIDTH / 2, top + 6, -1);
             }
         }
         graphics.disableScissor();
@@ -205,6 +231,33 @@ public final class DebugOptionsScreen extends Screen {
             graphics.fill(x, top, x + 6, top + thumb, 0xFF808080);
             graphics.fill(x, top, x + 5, top + thumb - 1, 0xFFC0C0C0);
         }
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scanCode, int modifiers) {
+        // 295 and 292 are GLFW's F6 and F3
+        if (key == 295 && InputConstants.isKeyDown(minecraft.getWindow().getWindow(), 292)) {
+            keepF3Release(true);
+            onClose();
+            return true;
+        }
+        return super.keyPressed(key, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean keyReleased(int key, int scanCode, int modifiers) {
+        // after F3 + F6 the game waits for this release, which it does not see while a screen is open
+        if (key == 292) keepF3Release(false);
+        return super.keyReleased(key, scanCode, modifiers);
+    }
+
+    private void keepF3Release(boolean keep) {
+        ((KeyboardHandlerAccessor) minecraft.keyboardHandler).mishmash$setHandledDebugKey(keep);
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 
     @Override

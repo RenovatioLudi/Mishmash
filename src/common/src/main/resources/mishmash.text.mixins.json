@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "DeferredFlipMixin",
+    "EditBoxMixin",
     "GlyphEffectsMixin",
     "GlyphFlipMixin",
     "StringDecomposerMixin",

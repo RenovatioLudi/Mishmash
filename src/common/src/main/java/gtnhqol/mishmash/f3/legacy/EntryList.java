@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import gtnhqol.mishmash.Mishmash;
+import gtnhqol.mishmash.f3.api.DebugScreenApi;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -30,6 +31,8 @@ public final class EntryList {
     }
 
     private final Map<String, Status> statuses = new HashMap<>();
+    /** Set by F3 + B and F3 + G: on top of the saved choice until the game closes, as in Angelica. */
+    private final Map<String, Status> overrides = new HashMap<>();
     private final Path file;
     private Profile profile;
 
@@ -68,17 +71,33 @@ public final class EntryList {
     private void apply(Profile chosen) {
         profile = chosen;
         statuses.clear();
-        for (EntryId entry : EntryId.values()) {
-            Status status = defaultStatus(entry);
-            if (chosen == Profile.PERFORMANCE) {
-                status = switch (entry) {
-                    case FPS -> Status.ALWAYS_ON;
-                    case TPS, MEMORY -> Status.IN_OVERLAY;
-                    default -> Status.NEVER;
-                };
+        for (EntryId entry : EntryId.values()) statuses.put(entry.id, profileStatus(entry, chosen));
+    }
+
+    private static Status profileStatus(EntryId entry, Profile chosen) {
+        if (chosen == Profile.DEFAULT) return defaultStatus(entry);
+        return switch (entry) {
+            case FPS -> Status.ALWAYS_ON;
+            case TPS, MEMORY -> Status.IN_OVERLAY;
+            default -> Status.NEVER;
+        };
+    }
+
+    /** Entries registered by other mods start as shown with F3, and hidden in the performance profile. */
+    private static Status otherStatus(Profile chosen) {
+        return chosen == Profile.PERFORMANCE ? Status.NEVER : Status.IN_OVERLAY;
+    }
+
+    private Profile matchingProfile() {
+        for (Profile candidate : Profile.values()) {
+            boolean matches = true;
+            for (EntryId entry : EntryId.values()) matches &= saved(entry.id) == profileStatus(entry, candidate);
+            for (DebugScreenApi.Registered mod : DebugScreenApi.entries()) {
+                matches &= saved(mod.id()) == otherStatus(candidate);
             }
-            statuses.put(entry.id, status);
+            if (matches) return candidate;
         }
+        return null;
     }
 
     public Profile profile() {
@@ -86,22 +105,34 @@ public final class EntryList {
     }
 
     public void load(Profile chosen) {
+        overrides.clear();
         apply(chosen);
         save();
     }
 
-    /** Entries registered by other mods start as shown with F3. */
     public Status status(String id) {
+        Status status = overrides.get(id);
+        return status != null ? status : saved(id);
+    }
+
+    private Status saved(String id) {
         Status status = statuses.get(id);
-        if (status != null) return status;
-        return profile == Profile.PERFORMANCE ? Status.NEVER : Status.IN_OVERLAY;
+        return status != null ? status : otherStatus(profile);
     }
 
     public void set(String id, Status status) {
-        if (status(id) == status) return;
+        overrides.remove(id);
+        if (saved(id) == status) return;
+        // keep what other mods' entries show now, whichever profile they took it from
+        for (DebugScreenApi.Registered mod : DebugScreenApi.entries()) statuses.put(mod.id(), saved(mod.id()));
         statuses.put(id, status);
-        profile = null;
+        profile = matchingProfile();
         save();
+    }
+
+    /** Changes an entry until the game closes; nothing is saved. */
+    public void override(String id, Status status) {
+        overrides.put(id, status);
     }
 
     public boolean enabled(String id, boolean overlayOpen) {

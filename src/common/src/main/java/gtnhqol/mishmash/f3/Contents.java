@@ -85,7 +85,7 @@ public final class Contents {
         width = 0;
         nameWidth = 0;
         int rows = 0;
-        for (String name : names) nameWidth = Math.max(nameWidth, font.width(name + ":"));
+        for (String name : names) nameWidth = Math.max(nameWidth, font.width(name));
         int valueBudget = Math.max(budget - nameWidth - FACT_PADDING, MINIMUM_VALUE);
         for (String value : values) {
             List<FormattedCharSequence> wrapped = wrap(font, value, valueBudget);
@@ -145,7 +145,7 @@ public final class Contents {
         }
         for (int i = 0; i < valueRows.size(); i++) {
             String label = names.get(i) + ":";
-            canvas.text(font, Component.literal(label).getVisualOrderText(), left + nameWidth - font.width(label), y,
+            canvas.text(font, Component.literal(label).getVisualOrderText(), left + nameWidth - font.width(names.get(i)), y,
                     NAME_TEXT);
             for (FormattedCharSequence row : valueRows.get(i)) {
                 canvas.text(font, row, left + nameWidth + FACT_PADDING, y, VALUE_TEXT);

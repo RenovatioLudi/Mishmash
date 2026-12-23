@@ -20,7 +20,7 @@ public abstract class CrosshairEntryMixin {
             target = "Lnet/minecraft/client/gui/components/DebugScreenOverlay;showDebugScreen()Z"))
     //#endif
     private boolean mishmash$crosshair(boolean debug) {
-        return debug && (!F3.panelsOn()
-                || LegacyF3.entries().enabled(EntryId.THREE_DIMENSIONAL_CROSSHAIR.id, true));
+        if (!F3.panelsOn()) return debug;
+        return LegacyF3.entries().enabled(EntryId.THREE_DIMENSIONAL_CROSSHAIR.id, debug);
     }
 }

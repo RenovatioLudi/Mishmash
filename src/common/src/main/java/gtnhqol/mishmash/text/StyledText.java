@@ -2,6 +2,7 @@ package gtnhqol.mishmash.text;
 
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.Settings;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -16,12 +17,25 @@ public final class StyledText {
     /** Set while a glyph that is upside down is being drawn (render thread only). */
     public static boolean flipGlyph;
 
+    /** The thread that is measuring a text box, where codes count as the characters that were typed. */
+    private static Thread readingAsTyped;
+
     private StyledText() {
+    }
+
+    public static <T> T asTyped(Supplier<T> read) {
+        Thread before = readingAsTyped;
+        readingAsTyped = Thread.currentThread();
+        try {
+            return read.get();
+        } finally {
+            readingAsTyped = before;
+        }
     }
 
     // the settings are read as they are used, so a change on the config screen applies at once
     public static float waveAmplitude() {
-        return Mishmash.settings.textWaveAmplitude;
+        return (float) Mishmash.settings.textWaveAmplitude;
     }
 
     /**
@@ -30,7 +44,7 @@ public final class StyledText {
      */
     public static Boolean iterate(String text, int start, Style current, Style reset, FormattedCharSink sink) {
         Settings settings = Mishmash.settings;
-        if (!settings.styledText) return null;
+        if (!settings.styledText || readingAsTyped == Thread.currentThread()) return null;
         TextFx carried = StyleFx.of(current);
         if (carried == null && !TextCodes.needsParsing(text, start, settings.textAmpersandCodes)) return null;
         TextCodes.Options codes = new TextCodes.Options(settings.textAmpersandCodes, settings.textRgbColors,

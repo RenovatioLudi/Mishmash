@@ -1,6 +1,7 @@
 package gtnhqol.mishmash.f3.legacy;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -30,11 +31,16 @@ public final class LineSorter {
         return entries;
     }
 
+    private static final List<String> MEMORY_ORDER = List.of("Used", "Allocated", "Alloc rate");
+
     public static LineSorter sort(List<String> left, List<String> right) {
         LineSorter sorter = new LineSorter();
         sorter.left(left);
         sorter.right(right);
         if (sorter.dimension != null) sorter.add(EntryId.PLAYER_POSITION, sorter.dimension);
+        // Angelica lists the memory held before the rate it is filled at
+        List<Item> memory = sorter.entries.get(EntryId.MEMORY);
+        if (memory != null) memory.sort(Comparator.comparingInt(item -> MEMORY_ORDER.indexOf(item.name()) & 0xFF));
         return sorter;
     }
 

@@ -23,7 +23,7 @@ public abstract class DebugKeysMixin {
     private void mishmash$options(int key, CallbackInfoReturnable<Boolean> cir) {
         // 295 is GLFW's F6
         if (key != 295 || !F3.panelsOn() || minecraft.player == null) return;
-        minecraft.setScreen(minecraft.screen instanceof DebugOptionsScreen ? null : new DebugOptionsScreen());
+        minecraft.setScreen(new DebugOptionsScreen());
         cir.setReturnValue(true);
     }
 

@@ -47,6 +47,9 @@ public abstract class ColumnsMixin {
 
     @Inject(method = "extractLines", at = @At("HEAD"), cancellable = true)
     private void mishmash$panels(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft,
+            //#if >=26.3
+            int screenWidth,
+            //#endif
             CallbackInfo ci) {
         if (!F3.panelsOn()) return;
         if (alignLeft) {
@@ -63,8 +66,15 @@ public abstract class ColumnsMixin {
             boolean network = self.showNetworkCharts();
             int leftReserve = fps || network && !mc.isLocalServer() ? 69 : 0;
             int rightReserve = fps && mc.hasSingleplayerServer() || network ? 69 : 0;
-            mishmash$sheet.draw(new Canvas(graphics), leftReserve, rightReserve,
-                    !mc.debugEntries.isOverlayVisible());
+            boolean alwaysOnly = !mc.debugEntries.isOverlayVisible();
+            //#if >=26.3
+            // the game has its own F3 text size here and has applied it, so the screen is this large
+            int screenHeight = Math.round(graphics.guiHeight() * (screenWidth / (float) graphics.guiWidth()));
+            mishmash$sheet.drawScaled(new Canvas(graphics), screenWidth, screenHeight, leftReserve, rightReserve,
+                    alwaysOnly);
+            //#else
+            mishmash$sheet.draw(new Canvas(graphics), leftReserve, rightReserve, alwaysOnly);
+            //#endif
             ci.cancel();
         } catch (Exception e) {
             F3.disable(e);

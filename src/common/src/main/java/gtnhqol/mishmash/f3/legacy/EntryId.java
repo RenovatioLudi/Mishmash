@@ -19,11 +19,11 @@ public enum EntryId {
     CHUNK_RENDER_STATS(Panel.RENDERING),
     ENTITY_RENDER_STATS(Panel.RENDERING),
     PARTICLE_RENDER_STATS(Panel.RENDERING),
+    POST_EFFECTS(Panel.RENDERING),
     CHUNK_SOURCE_STATS(Panel.RENDERING),
     CHUNK_GENERATION_STATS(Panel.CHUNK_GENERATION),
     ENTITY_SPAWN_COUNTS(Panel.SPAWN_COUNTS),
     LOCAL_DIFFICULTY(Panel.MISC),
-    POST_EFFECTS(Panel.MISC),
     SOUND_MOOD(Panel.MISC),
     MEMORY(Panel.MEMORY),
     SYSTEM_SPECS(Panel.SYSTEM_SPECS),
@@ -50,6 +50,11 @@ public enum EntryId {
 
     public final Panel panel;
     public final String id;
+
+    /** Whether "Always" is offered; lines taken over from elsewhere only show with F3. */
+    boolean supportsAlways() {
+        return this != OTHER_LEFT && this != OTHER_RIGHT && this != HELP;
+    }
 
     EntryId(Panel panel) {
         this.panel = panel;

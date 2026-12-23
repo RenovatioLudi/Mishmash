@@ -80,8 +80,8 @@ Each aid can be turned off. The keys use ordinary inventory clicks, so the serve
 - Quitting while eating or drinking leaves the two items swapped.
 
 ## Text codes
-The codes work wherever the game shows formatted text, such as chat, item names and signs. Text boxes show them as
-typed while you edit.
+The codes work wherever the game shows formatted text, such as chat, item names and signs. A one-line text box, such as
+the chat input, shows them as typed. The sign editor applies them as you type.
 
 | Code | Effect |
 |---|---|
@@ -102,8 +102,11 @@ as Angelica does in GT New Horizons, which follows Minecraft 26.4's own screen. 
 nothing changes there.
 
 1.20.1 and 1.21.1 also get what later versions have on F3 + F6: a list where each entry is off, shown with F3, or
-always shown, and world overlays such as block light levels, the heightmap and collision boxes. The list has an "F3
-Text Size" button; lower it if the panels do not fit your window.
+always shown, and world overlays such as block light levels, the heightmap and collision boxes. F3 + B and F3 + G switch
+hitboxes and chunk borders until you quit.
+
+If the panels do not fit your window, lower the F3 text size: the `<` and `>` buttons in that list, `f3Scale` in the
+settings, or from 26.3 the game's own debug GUI scale option.
 
 If [F3-Backport](https://github.com/IanMods/F3-Backport) is installed, Mishmash leaves the F3 screen to it.
 

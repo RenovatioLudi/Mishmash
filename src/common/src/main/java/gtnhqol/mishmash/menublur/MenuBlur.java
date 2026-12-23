@@ -11,6 +11,9 @@ import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.gui.screens.InBedChatScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.PostPass;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -25,6 +28,8 @@ import org.slf4j.Logger;
 public final class MenuBlur {
 
     private static final Logger LOGGER = LogUtils.getLogger();
+
+    private static final String SCREENS = "net.minecraft.client.gui.screens.";
 
     private static boolean available;
     private static int strength;
@@ -78,6 +83,14 @@ public final class MenuBlur {
         }
     }
 
+    // by name, so a screen from a mod that is not installed can be listed too
+    private static boolean isExcluded(Screen screen) {
+        if (excluded.contains(screen.getClass().getName())) return true;
+        // a released Fabric game renames its classes, so the two chat screens are matched by type as well
+        if (screen.getClass() == ChatScreen.class) return excluded.contains(SCREENS + "ChatScreen");
+        return screen.getClass() == InBedChatScreen.class && excluded.contains(SCREENS + "InBedChatScreen");
+    }
+
     private static Integer color(String setting, String text) {
         try {
             return Integer.parseUnsignedInt(text, 16);
@@ -92,8 +105,7 @@ public final class MenuBlur {
         Minecraft mc = Minecraft.getInstance();
         readSettings();
         boolean wanted = available && Mishmash.settings.menuBlur && mc.level != null && mc.screen != null
-                // by name, so a screen from a mod that is not installed can be listed too
-                && !excluded.contains(mc.screen.getClass().getName());
+                && !isExcluded(mc.screen);
         if (wanted && !blurring) fadeStart = Util.getMillis();
         blurring = wanted;
         if (!blurring) return;

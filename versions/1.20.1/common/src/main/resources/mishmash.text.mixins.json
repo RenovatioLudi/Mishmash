@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "mishmash.refmap.json",
   "client": [
+    "EditBoxMixin",
     "GlyphEffectsMixin",
     "GlyphFlipMixin",
     "StringDecomposerMixin",

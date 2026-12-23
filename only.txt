@@ -12,6 +12,7 @@ common/src/main/java/gtnhqol/mishmash/f3/Capture.java 26.1.2 26.2 26.3
 common/src/main/java/gtnhqol/mishmash/f3/mixin/ColumnsMixin.java 26.1.2 26.2 26.3
 common/src/main/java/gtnhqol/mishmash/f3/api/ 1.20.1 1.21.1
 common/src/main/java/gtnhqol/mishmash/f3/legacy/ 1.20.1 1.21.1
+common/src/main/java/gtnhqol/mishmash/f3/mixin/KeyboardHandlerAccessor.java 1.20.1 1.21.1
 common/src/main/java/gtnhqol/mishmash/f3/mixin/LinesMixin.java 1.20.1 1.21.1
 common/src/main/java/gtnhqol/mishmash/f3/mixin/OverlayInvoker.java 1.20.1 1.21.1
 common/src/main/java/gtnhqol/mishmash/f3/mixin/GuiAccessor.java 1.20.1
