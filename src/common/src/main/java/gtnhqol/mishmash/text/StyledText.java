@@ -14,9 +14,6 @@ import net.minecraft.util.FormattedCharSink;
  */
 public final class StyledText {
 
-    /** Set while a glyph that is upside down is being drawn (render thread only). */
-    public static boolean flipGlyph;
-
     /** The thread that is measuring a text box, where codes count as the characters that were typed. */
     private static Thread readingAsTyped;
 

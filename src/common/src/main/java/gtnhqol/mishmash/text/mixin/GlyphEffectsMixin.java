@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import gtnhqol.mishmash.text.FlippableGlyph;
 import gtnhqol.mishmash.text.StyleFx;
 import gtnhqol.mishmash.text.StyledText;
 import gtnhqol.mishmash.text.TextFx;
@@ -36,7 +37,8 @@ public abstract class GlyphEffectsMixin {
             return;
         }
         float lift = fx.wave() ? fx.waveOffset(StyledText.waveAmplitude()) : 0F;
-        StyledText.flipGlyph = fx.upsideDown();
+        FlippableGlyph flipped = fx.upsideDown() && (Object) glyph instanceof FlippableGlyph turns ? turns : null;
+        if (flipped != null) flipped.mishmash$flip();
         try {
             if (fx.shadow()) {
                 boolean custom = fx.shadowRgb() >= 0;
@@ -59,7 +61,7 @@ public abstract class GlyphEffectsMixin {
             original.call(font, glyph, bold, italic, boldOffset, x, y + lift, pose, buffer, red, green, blue, alpha,
                     light);
         } finally {
-            StyledText.flipGlyph = false;
+            if (flipped != null) flipped.mishmash$flip();
         }
     }
 }
