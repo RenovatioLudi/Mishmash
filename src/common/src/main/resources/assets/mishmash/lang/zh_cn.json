@@ -1,0 +1,8 @@
+{
+  "mishmash.soundsmenu.refreshsounds": "声音重载",
+  "key.fastBlockPlacing.desc": "快速放置方块",
+  "key.fastBlockPlacing.enabled": "§f快速放置方块 §a已启用",
+  "key.fastBlockPlacing.disabled": "§f快速放置方块 §c已禁用",
+  "key.mishmash.category": "Mishmash",
+  "key.category.mishmash.main": "Mishmash"
+}

@@ -1,4 +1,4 @@
-# Hodgepodge Modern
+# Mishmash
 
 Eleven small quality of life tweaks from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge), for
 Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 (NeoForge, Fabric). Client only: nothing is
@@ -21,12 +21,12 @@ Defaults are what a GT New Horizons player sees.
   Ender Dragon music are unchanged, and on 26.x it applies while Music Frequency is "Default".
 - Open to LAN uses port 25565 when it is free.
 - Fast block placing (off at first): while you hold use, a block is placed as soon as you aim at another one, without
-  the usual wait. Holding still places just one. Bind a key under Controls > Hodgepodge to switch it on and off.
+  the usual wait. Holding still places just one. Bind a key under Controls > Mishmash to switch it on and off.
 - F1 keeps the hand (off at first): F1 then goes from everything shown, to no HUD with the held item, to no HUD and
   no item, and back.
 
 ## Settings
-`config/hodgepodge.properties` is written on the first start, with a comment on each setting. Every tweak can be turned
+`config/mishmash.properties` is written on the first start, with a comment on each setting. Every tweak can be turned
 off there, and the numbers above can be changed. The file is read when the game starts.
 
 ## Good to know

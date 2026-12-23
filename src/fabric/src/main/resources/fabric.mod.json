@@ -9,9 +9,9 @@
   "license": "${mod_license}",
   "environment": "client",
   "entrypoints": {
-    "client": ["gtnhqol.hodgepodge.fabric.FabricClient"]
+    "client": ["gtnhqol.mishmash.fabric.FabricClient"]
   },
-  "mixins": ["hodgepodge.mixins.json"],
+  "mixins": ["mishmash.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "minecraft": "~${minecraft_version}",

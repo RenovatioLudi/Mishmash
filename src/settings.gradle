@@ -15,7 +15,7 @@ plugins {
     //#endif
 }
 
-rootProject.name = 'hodgepodge'
+rootProject.name = 'mishmash'
 
 // The mod's own code is in common/ (plain Minecraft code, no loader API). Each loader module compiles it together with
 // its own glue code, so common/ has no build of its own.

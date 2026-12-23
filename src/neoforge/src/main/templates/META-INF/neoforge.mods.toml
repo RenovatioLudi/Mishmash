@@ -33,4 +33,4 @@ Small quality of life tweaks from GT New Horizons' Hodgepodge, ported by ${mod_a
     side="BOTH"
 
 [[mixins]]
-config="hodgepodge.mixins.json"
+config="mishmash.mixins.json"
