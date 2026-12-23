@@ -9,13 +9,14 @@ public final class VolumeCurve {
     private VolumeCurve() {
     }
 
-    /** The gain for the Master Volume slider. */
-    public static float master(float master) {
-        return (float) Math.pow(master, 2);
-    }
-
-    /** The same for a game that has already multiplied the master volume, once, into a sound's volume. */
-    public static float withMaster(float volume, float master) {
+    /**
+     * Squares the Master Volume by multiplying by it a second time, rather than squaring what the game passes on: a mod
+     * may have scaled that down (while the window is in the background, say), and its factor must not be squared.
+     *
+     * @param volume a volume the game has already multiplied by the master volume once
+     * @param master the Master Volume slider as the player set it
+     */
+    public static float apply(float volume, float master) {
         return volume * master;
     }
 }
