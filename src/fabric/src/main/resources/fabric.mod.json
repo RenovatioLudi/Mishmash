@@ -13,7 +13,7 @@
     "client": ["gtnhqol.mishmash.fabric.FabricClient"],
     "modmenu": ["gtnhqol.mishmash.fabric.ModMenuEntry"]
   },
-  "mixins": ["mishmash.mixins.json", "mishmash.pickup.mixins.json", "mishmash.tabfaces.mixins.json", "mishmash.usekeys.mixins.json", "mishmash.usekeys.fabric.mixins.json"],
+  "mixins": ["mishmash.mixins.json", "mishmash.pickup.mixins.json", "mishmash.tabfaces.mixins.json", "mishmash.usekeys.mixins.json", "mishmash.usekeys.fabric.mixins.json", "mishmash.text.mixins.json", "mishmash.menublur.mixins.json", "mishmash.f3.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "minecraft": "~${minecraft_version}",

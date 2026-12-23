@@ -43,3 +43,12 @@ config="mishmash.tabfaces.mixins.json"
 
 [[mixins]]
 config="mishmash.usekeys.mixins.json"
+
+[[mixins]]
+config="mishmash.text.mixins.json"
+
+[[mixins]]
+config="mishmash.menublur.mixins.json"
+
+[[mixins]]
+config="mishmash.f3.mixins.json"

@@ -4,13 +4,21 @@ import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
+import gtnhqol.mishmash.f3.F3;
+import gtnhqol.mishmash.f3.legacy.LegacyF3;
+import gtnhqol.mishmash.menublur.MenuBlur;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.IExtensionPoint;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -42,6 +50,21 @@ public final class ForgeEntry {
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Mishmash.load("pickup into inventory", () -> ForgePickupClient.init(modBus));
             Mishmash.load("the use keys", () -> ForgeUseKeys.init(modBus));
+            Mishmash.load("the F3 panels", Client::f3);
+            Mishmash.load("menu blur", () -> MenuBlur.init(ModList.get().isLoaded("blur")));
+        }
+
+        private static void f3() {
+            F3.init(ModList.get().isLoaded("f3backport"));
+            MinecraftForge.EVENT_BUS.addListener((RenderGuiEvent.Post e) ->
+                    LegacyF3.drawAlwaysOn(e.getGuiGraphics(), e.getPartialTick()));
+            // Forge draws the debug columns itself; take them last, with what other mods added
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, (CustomizeGuiOverlayEvent.DebugText e) -> {
+                if (LegacyF3.overlayOpen() && LegacyF3.draw(e.getGuiGraphics(), e.getLeft(), e.getRight())) {
+                    e.getLeft().clear();
+                    e.getRight().clear();
+                }
+            });
         }
     }
 }

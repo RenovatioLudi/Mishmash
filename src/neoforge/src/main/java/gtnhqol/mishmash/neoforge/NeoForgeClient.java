@@ -4,6 +4,15 @@ import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
+//#if <=26.3
+import gtnhqol.mishmash.f3.F3;
+import net.neoforged.fml.ModList;
+//#endif
+//#if 1.21.1
+import gtnhqol.mishmash.f3.legacy.LegacyF3;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.common.NeoForge;
+//#endif
 import net.minecraft.client.KeyMapping;
 //#if >=26.1.2
 import net.minecraft.resources.Identifier;
@@ -48,5 +57,12 @@ public final class NeoForgeClient {
         //#endif
         Mishmash.load("pickup into inventory", () -> NeoForgePickup.client(modBus, category));
         Mishmash.load("the use keys", () -> NeoForgeUseKeys.client(modBus, category));
+        //#if <=26.3
+        Mishmash.load("the F3 panels", () -> F3.init(ModList.get().isLoaded("f3backport")));
+        //#endif
+        //#if 1.21.1
+        Mishmash.load("the F3 entries shown with F3 closed", () -> NeoForge.EVENT_BUS.addListener(
+                (RenderGuiEvent.Post e) -> LegacyF3.drawAlwaysOn(e.getGuiGraphics(), 0F)));
+        //#endif
     }
 }
