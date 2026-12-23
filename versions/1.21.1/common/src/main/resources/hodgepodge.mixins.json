@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gtnhqol.hodgepodge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ChatBackgroundMixin",
+    "ChatComponentMixin",
+    "CrosshairMixin",
+    "F1ToggleMixin",
+    "FastPlaceMixin",
+    "HandMixin",
+    "LanPortMixin",
+    "LevelDeleteMixin",
+    "MusicMixin",
+    "OverlayAccessor",
+    "PotionParticlesMixin",
+    "SoundOptionsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -58,6 +58,15 @@ dependencies {
     //#endif
 }
 
+//#if 1.20.1
+// the refmap is Forge's; Loom rewrites the names in the mixins themselves
+processResources {
+    filesMatching('hodgepodge.mixins.json') {
+        filter { line -> line.contains('"refmap"') ? null : line }
+    }
+}
+//#endif
+
 processResources {
     var props = [
             mod_id               : mod_id,

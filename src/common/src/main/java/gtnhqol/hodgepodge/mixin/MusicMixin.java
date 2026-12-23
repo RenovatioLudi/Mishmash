@@ -1,0 +1,75 @@
+package gtnhqol.hodgepodge.mixin;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import gtnhqol.hodgepodge.Hodgepodge;
+import gtnhqol.hodgepodge.logic.MusicDelay;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.sounds.MusicManager;
+import net.minecraft.sounds.Music;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+
+/** The wait between two music tracks. */
+@Mixin(MusicManager.class)
+public abstract class MusicMixin {
+
+    @Shadow
+    @Final
+    private Minecraft minecraft;
+    @Shadow
+    @Final
+    private RandomSource random;
+    //#if >=26.1.2
+    @Shadow
+    private MusicManager.MusicFrequency gameMusicFrequency;
+    //#endif
+
+    //#if <=1.21.1
+    // the second nextInt in tick() is the wait after a track ends; the first is the one when the kind of music changes
+    @ModifyExpressionValue(method = "tick", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/util/Mth;nextInt(Lnet/minecraft/util/RandomSource;II)I", ordinal = 1))
+    //#else
+    @ModifyExpressionValue(method = "tick", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/sounds/MusicManager$MusicFrequency;getNextSongDelay(Lnet/minecraft/sounds/Music;Lnet/minecraft/util/RandomSource;)I",
+            ordinal = 0))
+    //#endif
+    private int hodgepodge$afterTrack(int vanilla) {
+        return hodgepodge$applies() ? hodgepodge$delay() : vanilla;
+    }
+    //#if 26.1.2
+
+    // 26.1 also rolls a new upper limit every tick, which would pull a longer setting back down
+    @ModifyExpressionValue(method = "tick", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/sounds/MusicManager$MusicFrequency;getNextSongDelay(Lnet/minecraft/sounds/Music;Lnet/minecraft/util/RandomSource;)I",
+            ordinal = 1))
+    private int hodgepodge$upperLimit(int vanilla) {
+        Music music = minecraft.getSituationalMusic();
+        return hodgepodge$applies() && music != null ? music.maxDelay() : vanilla;
+    }
+    //#endif
+
+    private boolean hodgepodge$applies() {
+        if (!Hodgepodge.settings.configurableMusicDelay) return false;
+        //#if >=26.1.2
+        if (gameMusicFrequency != MusicManager.MusicFrequency.DEFAULT) return false;
+        //#endif
+        Music music = minecraft.getSituationalMusic();
+        if (music == null) return false;
+        //#if <=1.21.1
+        String event = String.valueOf(music.getEvent().value().getLocation());
+        //#else
+        String event = String.valueOf(music.sound().value().location());
+        //#endif
+        return !MusicDelay.keepsVanillaTiming(event);
+    }
+
+    private int hodgepodge$delay() {
+        int min = Hodgepodge.settings.musicDelayMinSeconds;
+        return Mth.nextInt(random, MusicDelay.shortest(min),
+                MusicDelay.longest(min, Hodgepodge.settings.musicDelayMaxSeconds));
+    }
+}

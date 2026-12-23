@@ -8,44 +8,40 @@ import net.minecraft.resources.Identifier;
 //#endif
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
-import net.neoforged.neoforge.common.NeoForge;
 
 /** The NeoForge entry point: a client-only mod (it does nothing on a dedicated server). */
 @Mod(value = Hodgepodge.MODID, dist = Dist.CLIENT)
 public final class NeoForgeClient {
 
-    //#if <=1.21.1
-    private static final String CATEGORY = Hodgepodge.CATEGORY;
-    //#else
-    private static final KeyMapping.Category CATEGORY =
-            new KeyMapping.Category(Identifier.fromNamespaceAndPath(Hodgepodge.MODID, "main"));
-    //#endif
-
     public NeoForgeClient(IEventBus modBus) {
-        //#if <=26.2
-        Hodgepodge.hello = new KeyMapping(Hodgepodge.KEY_HELLO, KeyConflictContext.IN_GAME,
-                InputConstants.Type.KEYSYM, InputConstants.KEY_H, CATEGORY);
+        Hodgepodge.init(FMLPaths.CONFIGDIR.get());
+        // no default key, as in GT New Horizons
+        int unbound = InputConstants.UNKNOWN.getValue();
+        //#if <=1.21.1
+        String category = Hodgepodge.CATEGORY;
         //#else
-        Hodgepodge.hello = new KeyMapping(Hodgepodge.KEY_HELLO, KeyConflictContext.IN_GAME,
-                InputConstants.Type.KEYBOARD, InputConstants.KEY_H, CATEGORY);
+        KeyMapping.Category category =
+                new KeyMapping.Category(Identifier.fromNamespaceAndPath(Hodgepodge.MODID, "main"));
+        //#endif
+        //#if <=26.2
+        Hodgepodge.fastPlaceKey = new KeyMapping(Hodgepodge.KEY_FAST_PLACE, KeyConflictContext.IN_GAME,
+                InputConstants.Type.KEYSYM, unbound, category);
+        //#else
+        Hodgepodge.fastPlaceKey = new KeyMapping(Hodgepodge.KEY_FAST_PLACE, KeyConflictContext.IN_GAME,
+                InputConstants.Type.KEYBOARD, unbound, category);
         //#endif
 
         //#if <=1.21.1
-        modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(Hodgepodge.hello));
+        modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(Hodgepodge.fastPlaceKey));
         //#else
         modBus.addListener((RegisterKeyMappingsEvent e) -> {
-            e.registerCategory(CATEGORY);
-            e.register(Hodgepodge.hello);
+            e.registerCategory(category);
+            e.register(Hodgepodge.fastPlaceKey);
         });
         //#endif
-        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() ->
-                Hodgepodge.onClientStarted(ModList.get().isLoaded("notenoughitems"))));
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> Hodgepodge.onClientTick());
     }
 }

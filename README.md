@@ -1,14 +1,41 @@
 # Hodgepodge Modern
 
-A client-side quality of life mod ported from GT New Horizons for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2,
-26.2, 26.3 and 26.4 (NeoForge, Fabric). Not affiliated with the GTNH team.
+Ten small quality of life tweaks from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge), for
+Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 (NeoForge, Fabric). Client only: nothing is
+needed on a server. Not affiliated with the GTNH team.
 
-## Guide
-Press H in game (Controls > Hodgepodge Modern to change it). The mod writes a line to the log. That's all it does for now.
+## What it does
+Defaults are what a GT New Horizons player sees.
 
-If NEI Rewrite is installed, the mod uses it. It runs fine without it.
+- Sent chat and commands are still there after a restart, kept separately for each world and server. The last 50 are
+  kept, in `localdata/command_history/` in the game folder.
+- Chat keeps 8191 lines instead of 100.
+- While chat is closed, the lines have no dark box behind them.
+- Options > Music & Sounds has a "Refresh Sounds" button that restarts the sound system, for when sound stops
+  working or a headset was plugged in.
+- No crosshair while a screen is open (the chat screen still has it).
+- The particles of your own potion effects are not drawn.
+- The next music track comes 5 seconds to 5 minutes after the last one, instead of 10 to 20 minutes. Menu, credits and
+  Ender Dragon music are unchanged, and on 26.x it applies while Music Frequency is "Default".
+- Open to LAN uses port 25565 when it is free.
+- Fast block placing (off at first): while you hold use, a block is placed as soon as you aim at a new spot,
+  without the usual wait. Bind a key under Controls > Hodgepodge to switch it on and off.
+- F1 keeps the hand (off at first): F1 then goes from everything shown, to no HUD with the held item, to no HUD and
+  no item, and back.
+
+## Settings
+`config/hodgepodge.properties` is written on the first start, with a comment on each setting. Every tweak can be turned
+off there, and the numbers above can be changed. The file is read when the game starts.
+
+## Good to know
+- History files have the same names as Hodgepodge's on 1.7.10, so you can copy `localdata/command_history/` across.
+- On 1.21.1 and newer, chat shows the history of the world or server you are in, in place of the game's own list of
+  recent commands.
+- Fast block placing places blocks faster than the game normally does. Check a server's rules before using it there.
 
 ## Building
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
 
-License: MIT.
+## License
+LGPL-3.0, like Hodgepodge, which this mod is ported from. See `LICENSE` and `COPYING`. The Forge 1.20.1 jar contains
+[MixinExtras](https://github.com/LlamaLad7/MixinExtras) (MIT).

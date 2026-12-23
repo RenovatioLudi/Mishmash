@@ -33,7 +33,26 @@ legacyForge {
     }
 }
 
+// Forge runs on obfuscated names, so the mixins need a refmap
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
 dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // MixinExtras is part of Fabric Loader and NeoForge, but not of Forge 1.20.1, so it goes inside the jar
+    compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.0'))
+    implementation(jarJar('io.github.llamalad7:mixinextras-forge')) {
+        version {
+            strictly '[0.5.0,)'
+            prefer '0.5.0'
+        }
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json"])
 }
 
 // Fills ${...} in mods.toml from gradle.properties

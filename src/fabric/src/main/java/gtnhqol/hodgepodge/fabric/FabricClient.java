@@ -3,8 +3,6 @@ package gtnhqol.hodgepodge.fabric;
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.hodgepodge.Hodgepodge;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //#if <=1.21.1
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 //#else
@@ -19,21 +17,20 @@ public final class FabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        Hodgepodge.init(FabricLoader.getInstance().getConfigDir());
+        // no default key, as in GT New Horizons
+        int unbound = InputConstants.UNKNOWN.getValue();
         //#if <=1.21.1
-        Hodgepodge.hello = KeyBindingHelper.registerKeyBinding(new KeyMapping(Hodgepodge.KEY_HELLO,
-                InputConstants.Type.KEYSYM, InputConstants.KEY_H, Hodgepodge.CATEGORY));
+        Hodgepodge.fastPlaceKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(Hodgepodge.KEY_FAST_PLACE,
+                InputConstants.Type.KEYSYM, unbound, Hodgepodge.CATEGORY));
         //#elif <=26.2
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(Hodgepodge.MODID, "main"));
-        Hodgepodge.hello = KeyMappingHelper.registerKeyMapping(new KeyMapping(Hodgepodge.KEY_HELLO,
-                InputConstants.Type.KEYSYM, InputConstants.KEY_H, category));
+        Hodgepodge.fastPlaceKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(Hodgepodge.KEY_FAST_PLACE,
+                InputConstants.Type.KEYSYM, unbound, category));
         //#else
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(Hodgepodge.MODID, "main"));
-        Hodgepodge.hello = KeyMappingHelper.registerKeyMapping(new KeyMapping(Hodgepodge.KEY_HELLO,
-                InputConstants.Type.KEYBOARD, InputConstants.KEY_H, category));
+        Hodgepodge.fastPlaceKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(Hodgepodge.KEY_FAST_PLACE,
+                InputConstants.Type.KEYBOARD, unbound, category));
         //#endif
-
-        ClientTickEvents.END_CLIENT_TICK.register(mc -> Hodgepodge.onClientTick());
-        ClientLifecycleEvents.CLIENT_STARTED.register(mc ->
-                Hodgepodge.onClientStarted(FabricLoader.getInstance().isModLoaded("notenoughitems")));
     }
 }
