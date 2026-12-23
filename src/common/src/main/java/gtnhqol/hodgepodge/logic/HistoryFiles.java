@@ -1,13 +1,12 @@
 package gtnhqol.hodgepodge.logic;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayDeque;
@@ -38,6 +37,26 @@ public final class HistoryFiles {
     public static String fileName(String name) {
         // the hash keeps two names that clean up to the same text apart
         return sanitize(name + "-" + shortHash(name) + ".txt");
+    }
+
+    /**
+     * The name a server's history goes by: its name in the server list. Addresses that are not in the list all get the
+     * same default name, so those are told apart by address and one server never sees what was typed on another.
+     */
+    public static String serverName(String name, String address, String defaultName) {
+        if (name.isBlank() || name.equals(defaultName) || name.equals("Minecraft Server")) return name + " " + address;
+        return name;
+    }
+
+    /** {@link #fileName} inside {@code folder}, also when the system's file name encoding can't hold the name. */
+    public static Path file(Path folder, String name) {
+        String fileName = fileName(name);
+        try {
+            return folder.resolve(fileName);
+        } catch (InvalidPathException e) {
+            // a C or POSIX locale: the hash still keeps such names apart
+            return folder.resolve(fileName.replaceAll("[^\\x20-\\x7E]", "-"));
+        }
     }
 
     static String shortHash(String text) {
@@ -76,14 +95,13 @@ public final class HistoryFiles {
     public static List<String> load(Path file, int keep, int maxLength) throws IOException {
         if (!Files.isRegularFile(file)) return new ArrayList<>();
         ArrayDeque<String> last = new ArrayDeque<>();
-        try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-            reader.lines().filter(line -> line.length() <= maxLength).forEach(line -> {
-                if (last.size() == keep) last.removeFirst();
-                last.addLast(line);
-            });
-        } catch (UncheckedIOException e) {
-            throw e.getCause();
-        }
+        // decoded leniently, so that one bad byte does not cost the whole history
+        new String(Files.readAllBytes(file), StandardCharsets.UTF_8).lines()
+                .filter(line -> line.length() <= maxLength)
+                .forEach(line -> {
+                    if (last.size() == keep) last.removeFirst();
+                    last.addLast(line);
+                });
         return new ArrayList<>(last);
     }
 

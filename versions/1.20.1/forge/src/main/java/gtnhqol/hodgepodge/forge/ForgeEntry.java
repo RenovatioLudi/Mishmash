@@ -7,6 +7,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.IExtensionPoint;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -17,6 +19,10 @@ import net.minecraftforge.fml.loading.FMLPaths;
 public final class ForgeEntry {
 
     public ForgeEntry() {
+        // a server without the mod is not marked incompatible, and the other way round
+        ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
+                () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY,
+                        (remote, isServer) -> true));
         if (FMLEnvironment.dist != Dist.CLIENT) return;
         Client.init(FMLJavaModLoadingContext.get().getModEventBus());
     }

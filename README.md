@@ -18,8 +18,8 @@ Defaults are what a GT New Horizons player sees.
 - The next music track comes 5 seconds to 5 minutes after the last one, instead of 10 to 20 minutes. Menu, credits and
   Ender Dragon music are unchanged, and on 26.x it applies while Music Frequency is "Default".
 - Open to LAN uses port 25565 when it is free.
-- Fast block placing (off at first): while you hold use, a block is placed as soon as you aim at a new spot,
-  without the usual wait. Bind a key under Controls > Hodgepodge to switch it on and off.
+- Fast block placing (off at first): while you hold use, a block is placed as soon as you aim at another one, without
+  the usual wait. Holding still places just one. Bind a key under Controls > Hodgepodge to switch it on and off.
 - F1 keeps the hand (off at first): F1 then goes from everything shown, to no HUD with the held item, to no HUD and
   no item, and back.
 
@@ -29,6 +29,8 @@ off there, and the numbers above can be changed. The file is read when the game 
 
 ## Good to know
 - History files have the same names as Hodgepodge's on 1.7.10, so you can copy `localdata/command_history/` across.
+  The exception is a server still called "Minecraft Server", such as a direct connect: its history goes by name and
+  address, so that what you type on one server does not show up on another.
 - On 1.21.1 and newer, chat shows the history of the world or server you are in, in place of the game's own list of
   recent commands.
 - Fast block placing places blocks faster than the game normally does. Check a server's rules before using it there.

@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -22,6 +23,8 @@ public final class ChatHistory {
 
     /** The file the chat's list currently holds, or null. */
     private static Path loaded;
+    /** False when that file could not be read, so that it is not written over. */
+    private static boolean writable;
 
     private ChatHistory() {
     }
@@ -32,9 +35,11 @@ public final class ChatHistory {
         Path file = currentFile();
         if (file == null || file.equals(loaded)) return;
         loaded = file;
+        writable = false;
         recent.clear();
         try {
             recent.addAll(HistoryFiles.load(file, Hodgepodge.settings.commandHistoryLength, MAX_MESSAGE_LENGTH));
+            writable = true;
         } catch (IOException e) {
             Hodgepodge.LOGGER.warn("Could not load the command history file {}", file, e);
         }
@@ -43,7 +48,7 @@ public final class ChatHistory {
     public static void save(List<String> recent) {
         if (!Hodgepodge.settings.persistCommandHistory) return;
         Path file = currentFile();
-        if (file == null || !file.equals(loaded)) return;
+        if (file == null || !file.equals(loaded) || !writable) return;
         try {
             HistoryFiles.save(file, recent, Hodgepodge.settings.commandHistoryLength);
         } catch (IOException e) {
@@ -59,9 +64,9 @@ public final class ChatHistory {
     /** A world was deleted: its history goes with it. */
     public static void deleteWorld(String folderName) {
         if (!Hodgepodge.settings.persistCommandHistory) return;
-        Path file = folder("local").resolve(HistoryFiles.fileName(folderName));
+        Path file = HistoryFiles.file(folder("local"), folderName);
         try {
-                Files.deleteIfExists(file);
+            Files.deleteIfExists(file);
         } catch (IOException e) {
             Hodgepodge.LOGGER.warn("Could not delete the command history file {}", file, e);
         }
@@ -73,11 +78,12 @@ public final class ChatHistory {
         IntegratedServer server = minecraft.getSingleplayerServer();
         if (server != null) {
             Path world = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-            return folder("local").resolve(HistoryFiles.fileName(world.getFileName().toString()));
+            return HistoryFiles.file(folder("local"), world.getFileName().toString());
         }
         ServerData data = minecraft.getCurrentServer();
-        if (data != null) return folder("server").resolve(HistoryFiles.fileName(data.name));
-        return null;
+        if (data == null) return null;
+        String name = HistoryFiles.serverName(data.name, data.ip, I18n.get("selectServer.defaultName"));
+        return HistoryFiles.file(folder("server"), name);
     }
 
     private static Path folder(String kind) {

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Fast block placing, before the game counts down its use delay, where Hodgepodge runs it. */
+/** Fast block placing. */
 @Mixin(Minecraft.class)
 public abstract class FastPlaceMixin {
 

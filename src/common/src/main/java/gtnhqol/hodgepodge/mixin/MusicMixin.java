@@ -40,6 +40,39 @@ public abstract class MusicMixin {
     private int hodgepodge$afterTrack(int vanilla) {
         return hodgepodge$applies() ? hodgepodge$delay() : vanilla;
     }
+    //#if >=26.2
+
+    // leaving a dimension, among other things, restarts the wait
+    @ModifyExpressionValue(method = "stopPlaying()V", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/sounds/MusicManager$MusicFrequency;getNextSongDelay(Lnet/minecraft/sounds/Music;Lnet/minecraft/util/RandomSource;)I"))
+    private int hodgepodge$afterStop(int vanilla) {
+        return hodgepodge$applies() ? hodgepodge$delay() : vanilla;
+    }
+    //#endif
+    //#if >=26.1.2
+
+    // and so does choosing a Music Frequency
+    @ModifyExpressionValue(method = "setMinutesBetweenSongs", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/sounds/MusicManager$MusicFrequency;getNextSongDelay(Lnet/minecraft/sounds/Music;Lnet/minecraft/util/RandomSource;)I"))
+    private int hodgepodge$afterChoosing(int vanilla) {
+        return hodgepodge$applies() ? hodgepodge$delay() : vanilla;
+    }
+    //#endif
+
+    // the game cuts any wait down to the track type's own maximum, which would undo a longer setting
+    //#if <=1.21.1
+    @ModifyExpressionValue(method = "tick", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/sounds/Music;getMaxDelay()I"))
+    private int hodgepodge$upperLimit(int vanilla) {
+        return hodgepodge$applies() ? Math.max(vanilla, hodgepodge$longest()) : vanilla;
+    }
+    //#elif >=26.2
+    @ModifyExpressionValue(method = "tick", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/sounds/Music;maxDelay()I"))
+    private int hodgepodge$upperLimit(int vanilla) {
+        return hodgepodge$applies() ? Math.max(vanilla, hodgepodge$longest()) : vanilla;
+    }
+    //#endif
     //#if 26.1.2
 
     // 26.1 also rolls a new upper limit every tick, which would pull a longer setting back down
@@ -48,7 +81,7 @@ public abstract class MusicMixin {
             ordinal = 1))
     private int hodgepodge$upperLimit(int vanilla) {
         Music music = minecraft.getSituationalMusic();
-        return hodgepodge$applies() && music != null ? music.maxDelay() : vanilla;
+        return hodgepodge$applies() && music != null ? Math.max(music.maxDelay(), hodgepodge$longest()) : vanilla;
     }
     //#endif
 
@@ -58,7 +91,7 @@ public abstract class MusicMixin {
         if (gameMusicFrequency != MusicManager.MusicFrequency.DEFAULT) return false;
         //#endif
         Music music = minecraft.getSituationalMusic();
-        if (music == null) return false;
+        if (music == null) return true;
         //#if <=1.21.1
         String event = String.valueOf(music.getEvent().value().getLocation());
         //#else
@@ -68,8 +101,10 @@ public abstract class MusicMixin {
     }
 
     private int hodgepodge$delay() {
-        int min = Hodgepodge.settings.musicDelayMinSeconds;
-        return Mth.nextInt(random, MusicDelay.shortest(min),
-                MusicDelay.longest(min, Hodgepodge.settings.musicDelayMaxSeconds));
+        return Mth.nextInt(random, MusicDelay.shortest(Hodgepodge.settings.musicDelayMinSeconds), hodgepodge$longest());
+    }
+
+    private int hodgepodge$longest() {
+        return MusicDelay.longest(Hodgepodge.settings.musicDelayMinSeconds, Hodgepodge.settings.musicDelayMaxSeconds);
     }
 }

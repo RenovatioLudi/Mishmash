@@ -10,6 +10,7 @@
     "F1ToggleMixin",
     "FastPlaceMixin",
     "HandMixin",
+    "IrisHandMixin",
     "LanPortMixin",
     "LevelDeleteMixin",
     "MusicMixin",

@@ -19,7 +19,7 @@ public final class FastPlaceClient {
     private FastPlaceClient() {
     }
 
-    /** Run at the start of each client tick. Returns the new use delay. */
+    /** Run at the start of each client tick, before the game counts down the use delay. Returns the delay to keep. */
     public static int tick(Minecraft minecraft, int delay) {
         handleKey();
         if (!Hodgepodge.settings.fastBlockPlacing) return delay;
@@ -33,7 +33,8 @@ public final class FastPlaceClient {
 
         BlockPos pos = hit.getBlockPos();
         Direction face = hit.getDirection();
-        return RULE.update(delay, pos.getX(), pos.getY(), pos.getZ(), face.getStepX(), face.getStepY(), face.getStepZ());
+        return RULE.beforeCountdown(delay, pos.getX(), pos.getY(), pos.getZ(),
+                face.getStepX(), face.getStepY(), face.getStepZ());
     }
 
     private static void handleKey() {
