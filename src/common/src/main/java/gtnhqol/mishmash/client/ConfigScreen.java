@@ -28,7 +28,7 @@ public final class ConfigScreen extends Screen {
     private final Screen parent;
     /** The text of each setting as the screen has it, in the file's order. */
     private final Map<String, String> values = new LinkedHashMap<>(Mishmash.settings.values());
-    private final Map<String, String> before = Map.copyOf(values);
+    private Map<String, String> before = Map.copyOf(values);
     private int page;
 
     public ConfigScreen(Screen parent) {
@@ -105,10 +105,18 @@ public final class ConfigScreen extends Screen {
     //#endif
     @Override
     public void onClose() {
+        ClientCompat.setScreen(parent);
+    }
+
+    // saved here, so that a death screen or a disconnect that replaces this one loses nothing
+    @Override
+    public void removed() {
         // only what was touched, so that a key pressed while the screen was open keeps its effect
         Map<String, String> changes = new LinkedHashMap<>(values);
         changes.entrySet().removeIf(entry -> entry.getValue().equals(before.get(entry.getKey())));
         Mishmash.settings.change(changes);
-        ClientCompat.setScreen(parent);
+        values.putAll(Mishmash.settings.values());
+        before = Map.copyOf(values);
+        super.removed();
     }
 }

@@ -107,7 +107,7 @@ public final class Settings {
         String value = p.getProperty(key);
         if (value == null) return fallback;
         try {
-            return Math.max(min, Math.min(max, Integer.parseInt(value.trim())));
+            return (int) Math.max(min, Math.min(max, Long.parseLong(value.trim())));
         } catch (NumberFormatException e) {
             return fallback;
         }
@@ -212,7 +212,8 @@ public final class Settings {
                 "# No particles from your own potion effects.",
                 "hidePotionParticlesFromSelf=" + hidePotionParticlesFromSelf,
                 "",
-                "# Change the wait between music tracks (menu, credits and dragon music are not affected).",
+                "# Change the wait between music tracks (menu, credits and dragon music are not affected). On 26.x it applies",
+                "# only while Music Frequency is \"Default\".",
                 "configurableMusicDelay=" + configurableMusicDelay,
                 "# Shortest and longest wait in seconds (0-3600).",
                 "musicDelayMinSeconds=" + musicDelayMinSeconds,

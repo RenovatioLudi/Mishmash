@@ -28,7 +28,8 @@ public abstract class WindowMixin implements CloseRequest {
     @ModifyVariable(method = "setWindowCloseCallback", at = @At("HEAD"), argsOnly = true)
     private Runnable mishmash$holdCloseTimer(Runnable task) {
         return () -> {
-            if (!ConfirmExit.wanted()) task.run();
+            if (ConfirmExit.wanted()) ConfirmExit.holdCloseTimer(task);
+            else task.run();
         };
     }
 

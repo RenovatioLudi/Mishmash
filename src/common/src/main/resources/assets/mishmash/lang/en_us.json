@@ -24,7 +24,7 @@
   "mishmash.option.reloadSoundsButton": "Refresh Sounds button",
   "mishmash.option.reloadSoundsButton.tooltip": "Adds the button under Music & Sounds.",
   "mishmash.option.logarithmicVolumeControl": "Curved Master Volume",
-  "mishmash.option.logarithmicVolumeControl.tooltip": "Puts Master Volume on a squared curve. Turn off if another mod already curves the volume. Applies the next time the volume changes.",
+  "mishmash.option.logarithmicVolumeControl.tooltip": "Puts Master Volume on a squared curve. Turn off if another mod already curves the volume. After changing this, move the slider once.",
   "mishmash.option.hideCrosshairInGui": "Hide crosshair in screens",
   "mishmash.option.hideCrosshairInGui.tooltip": "No crosshair while a screen other than chat is open.",
   "mishmash.option.f1ShowHand": "F1 keeps the held item",
@@ -34,7 +34,7 @@
   "mishmash.option.hidePotionParticlesFromSelf": "Hide your potion particles",
   "mishmash.option.hidePotionParticlesFromSelf.tooltip": "No particles from your own potion effects.",
   "mishmash.option.configurableMusicDelay": "Set the music delay",
-  "mishmash.option.configurableMusicDelay.tooltip": "Changes the wait between music tracks. Menu, credits and dragon music are not affected.",
+  "mishmash.option.configurableMusicDelay.tooltip": "Changes the wait between music tracks. Menu, credits and dragon music are not affected. On 26.x this applies only while Music Frequency is Default.",
   "mishmash.option.musicDelayMinSeconds": "Shortest wait (seconds)",
   "mishmash.option.musicDelayMinSeconds.tooltip": "Shortest wait between music tracks (0-3600).",
   "mishmash.option.musicDelayMaxSeconds": "Longest wait (seconds)",
@@ -46,5 +46,6 @@
   "mishmash.option.showConfirmExitWindow": "Ask before closing",
   "mishmash.option.showConfirmExitWindow.tooltip": "Asks before the game closes.",
   "mishmash.option.replyCommand": "/r replies to whispers",
-  "mishmash.option.replyCommand.tooltip": "/r <message> replies to the last player who whispered to you. Suggestions for it appear after you rejoin."
+  "mishmash.option.replyCommand.tooltip": "/r <message> replies to the last player who whispered to you. Suggestions for it appear after you rejoin.",
+  "mishmash.reply.long": "That reply is too long to send."
 }

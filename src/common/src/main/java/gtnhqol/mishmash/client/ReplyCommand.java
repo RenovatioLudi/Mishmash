@@ -36,12 +36,7 @@ public final class ReplyCommand {
 
     /** A player chat message that was shown. */
     public static void heard(ChatType.Bound bound, GameProfile from) {
-        //#if <=1.20.1
-        String key = bound.chatType().chat().translationKey();
-        //#else
-        String key = bound.chatType().value().chat().translationKey();
-        //#endif
-        if (!INCOMING.equals(key)) return;
+        if (!isWhisper(bound)) return;
         //#if <=1.21.1
         remember(from.getName());
         //#else
@@ -51,28 +46,63 @@ public final class ReplyCommand {
 
     /** A server that sends chat without signatures passes a whisper on as a system message. */
     public static void heardSystem(Component message) {
-        if (!(message.getContents() instanceof TranslatableContents contents) || !INCOMING.equals(contents.getKey())
-                || contents.getArgs().length == 0 || !(contents.getArgs()[0] instanceof Component from)) {
-            return;
+        if (message.getContents() instanceof TranslatableContents contents && INCOMING.equals(contents.getKey())
+                && contents.getArgs().length > 0 && contents.getArgs()[0] instanceof Component from) {
+            attribute(from);
         }
+    }
+
+    /** A whisper with a sender's name and no signature: from the console, a command block or a plugin. */
+    public static void heardDisguised(ChatType.Bound bound) {
+        if (isWhisper(bound)) attribute(bound.name());
+    }
+
+    private static boolean isWhisper(ChatType.Bound bound) {
+        //#if <=1.20.1
+        return INCOMING.equals(bound.chatType().chat().translationKey());
+        //#else
+        return INCOMING.equals(bound.chatType().value().chat().translationKey());
+        //#endif
+    }
+
+    /**
+     * Finds the online player a whisper's name belongs to. When there is none, or the player is blocked, nobody is
+     * left to reply to: going on with an earlier whisperer would send the reply to the wrong person.
+     */
+    private static void attribute(Component from) {
         ClientPacketListener connection = Minecraft.getInstance().getConnection();
         if (connection == null) return;
-        // the display name may carry a team prefix; its insertion is the bare name
-        String insertion = from.getStyle().getInsertion();
-        String shown = from.getString();
+        // the display name may carry a team prefix; its insertion is the bare name, and beats a look-alike nickname
+        PlayerInfo found = online(connection, from.getStyle().getInsertion());
+        if (found == null) found = online(connection, from.getString());
+        if (found == null) {
+            forget();
+            return;
+        }
+        //#if <=1.21.1
+        String name = found.getProfile().getName();
+        boolean blocked = Minecraft.getInstance().isBlocked(found.getProfile().getId());
+        //#else
+        String name = found.getProfile().name();
+        boolean blocked = Minecraft.getInstance().isBlocked(found.getProfile().id());
+        //#endif
+        if (blocked) forget();
+        else remember(name);
+    }
+
+    private static PlayerInfo online(ClientPacketListener connection, String name) {
         for (PlayerInfo player : connection.getOnlinePlayers()) {
             //#if <=1.21.1
-            String name = player.getProfile().getName();
-            boolean blocked = Minecraft.getInstance().isBlocked(player.getProfile().getId());
+            if (player.getProfile().getName().equals(name)) return player;
             //#else
-            String name = player.getProfile().name();
-            boolean blocked = Minecraft.getInstance().isBlocked(player.getProfile().id());
+            if (player.getProfile().name().equals(name)) return player;
             //#endif
-            if (!blocked && (name.equals(insertion) || name.equals(shown))) {
-                remember(name);
-                return;
-            }
         }
+        return null;
+    }
+
+    private static void forget() {
+        heardOn = new WeakReference<>(null);
     }
 
     private static void remember(String name) {
@@ -96,7 +126,15 @@ public final class ReplyCommand {
         } else if (text.isEmpty()) {
             say(Component.translatable("mishmash.reply.usage", sender));
         } else {
-            connection.sendCommand("msg " + sender + " " + text);
+            String whisper = "msg " + sender + " " + text;
+            //#if <=1.20.1
+            // 1.20.1 drops the connection on a longer command, and the added name can make it one
+            if (whisper.length() > 256) {
+                say(Component.translatable("mishmash.reply.long"));
+                return true;
+            }
+            //#endif
+            connection.sendCommand(whisper);
         }
         return true;
     }

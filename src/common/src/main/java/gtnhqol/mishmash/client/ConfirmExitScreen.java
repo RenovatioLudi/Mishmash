@@ -1,6 +1,7 @@
 package gtnhqol.mishmash.client;
 
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 //#if >=26.1.2
 import net.minecraft.client.gui.layouts.LinearLayout;
 //#endif
@@ -22,10 +23,20 @@ public final class ConfirmExitScreen extends ConfirmScreen {
     private static final int LONG = 140;
 
     ConfirmExitScreen(Screen previous) {
+        this(previous, typed(previous));
+    }
+
+    private ConfirmExitScreen(Screen previous, String typedInChat) {
         super(yes -> {
             if (yes) ConfirmExit.quit(false);
-            else ClientCompat.setScreen(previous);
+            else ConfirmExit.stay(previous, typedInChat);
         }, Component.translatable("mishmash.confirmExit.title"), CommonComponents.EMPTY);
+    }
+
+    /** What is in the chat box, read before the box is closed: reopening it starts it afresh. */
+    private static String typed(Screen previous) {
+        EditBox input = ConfirmExit.chatInput(previous);
+        return input == null ? null : input.getValue();
     }
 
     //#if <=1.21.1

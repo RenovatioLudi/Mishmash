@@ -31,7 +31,11 @@ public final class ChatHistory {
 
     /** Makes {@code recent} the history of the current world or server. */
     public static void sync(List<String> recent) {
-        if (!Mishmash.settings.persistCommandHistory) return;
+        if (!Mishmash.settings.persistCommandHistory) {
+            // what is typed while this is off must not reach the file if it is turned on again
+            loaded = null;
+            return;
+        }
         Path file = currentFile();
         if (file == null || file.equals(loaded)) return;
         loaded = file;

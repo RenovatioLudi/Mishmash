@@ -24,6 +24,11 @@ public abstract class WhisperMixin {
         if (cir.getReturnValueZ()) ReplyCommand.heard(bound, sender);
     }
 
+    @Inject(method = "handleDisguisedChatMessage", at = @At("HEAD"))
+    private void mishmash$disguisedWhisper(Component message, ChatType.Bound bound, CallbackInfo ci) {
+        ReplyCommand.heardDisguised(bound);
+    }
+
     @Inject(method = "handleSystemMessage", at = @At("HEAD"))
     private void mishmash$systemWhisper(Component message, boolean remote, CallbackInfo ci) {
         ReplyCommand.heardSystem(message);
