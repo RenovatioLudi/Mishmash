@@ -191,7 +191,12 @@ public final class Borrower {
         // A used up item with nothing displaced: the click swaps two empty slots, and if the client only thinks the
         // hand is empty, it still brings the item home.
         boolean stillInHand = host.itemAt(hotbar).equals(borrowed) && !host.itemAt(from).equals(borrowed);
-        if (!stillInHand && !host.itemAt(from).equals(displaced)) return false;
+        // With nothing moved out of the hand, nothing is owed back to it, so another item in the slot it came from (pickup
+        // into inventory can put one there) does not keep the keys waiting. The borrowed item seen there again is not
+        // that: a slow server can show the client its inventory from before the first click.
+        if (!stillInHand && !host.itemAt(from).equals(displaced)) {
+            return displaced.isEmpty() && !host.itemAt(from).equals(borrowed);
+        }
         // The client can believe a drink is over while the server is still at it, and the server carries a use on
         // over to another item of the same kind (every potion is one). Letting go first stops it drinking what goes
         // back into the hand.
