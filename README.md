@@ -79,8 +79,8 @@ settings. The file is read
 when the game starts. The config screen is in English only.
 
 A server reads the same file, and only the pickup settings matter there. Players with Mishmash bring their own choice,
-so `pickupIntoInventory` only covers players without it who haven't chosen. `allowPlayerOverride=false` puts it on
-everyone, and `allowHotbarWhenInventoryFull=false`
+so `pickupIntoInventory` covers players without it who haven't chosen, and anyone who picks `/pickupinv server`.
+`allowPlayerOverride=false` puts it on everyone, and `allowHotbarWhenInventoryFull=false`
 leaves items on the ground once the main inventory is full.
 
 ## Good to know
@@ -111,7 +111,7 @@ The text codes are based on [Angelica](https://github.com/GTNewHorizons/Angelica
 (LGPL-3.0).
 
 ## Building
-You need Python 3, bash and JDK 25; Gradle downloads the older JDKs and everything else it needs.
+You need Python 3, bash, git and JDKs 17, 21 and 25; Gradle downloads everything else it needs.
 `tools/build.sh all` builds every version and `tools/build.sh 26.2` builds one. The jars land in `dist/dev/`.
 
 ## License
