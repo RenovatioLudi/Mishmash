@@ -32,10 +32,6 @@ public final class UseKeys {
     private UseKeys() {
     }
 
-    public static boolean isOurs(KeyMapping key) {
-        return key != null && (key == eat || key == drink || key == pearl || key == torch);
-    }
-
     /** At the end of every client tick. */
     public static void onClientTick() {
         if (aids == null) aids = new Aids(Minecraft.getInstance());
