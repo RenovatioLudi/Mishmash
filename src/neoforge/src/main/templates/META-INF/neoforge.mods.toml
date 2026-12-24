@@ -43,3 +43,6 @@ config="mishmash.tabfaces.mixins.json"
 
 [[mixins]]
 config="mishmash.text.mixins.json"
+
+[[mixins]]
+config="mishmash.effects.mixins.json"

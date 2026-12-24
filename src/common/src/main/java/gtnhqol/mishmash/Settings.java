@@ -1,5 +1,6 @@
 package gtnhqol.mishmash;
 
+import gtnhqol.mishmash.effects.EffectLayout;
 import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
@@ -10,6 +11,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.function.Consumer;
@@ -21,6 +23,8 @@ import java.util.regex.Pattern;
  * default.
  */
 public final class Settings {
+
+    private static final List<String> COLORS = List.of("0123456789abcdef".split(""));
 
     public boolean persistCommandHistory = true;
     public int commandHistoryLength = 50;
@@ -59,6 +63,24 @@ public final class Settings {
     public boolean textUpsideDown = true;
     public boolean textShadow = true;
     public double textWaveAmplitude = 2;
+    // the status effect list, with the names and defaults of Status Effect HUD
+    public boolean statusList = true;
+    public String statusListPosition = "middleright";
+    public boolean statusListNames = true;
+    public boolean statusListBackground = false;
+    public int statusListBlinkSeconds = 10;
+    public boolean statusListBlinkIcon = true;
+    public String statusListNameColor = "f";
+    public String statusListTimeColor = "f";
+    public int statusListXOffset = 2;
+    public int statusListYOffset = 2;
+    public int statusListBottomCenterOffset = 41;
+    public boolean statusListOffsetCenter = false;
+    public boolean statusListOffsetMiddle = false;
+    public boolean statusListInChat = true;
+    public boolean statusListHidesInventoryEffects = true;
+    public boolean statusListHidesVanillaIcons = true;
+    public boolean statusListWithOtherHuds = false;
 
     private final Path file;
     private final Consumer<String> warn;
@@ -125,6 +147,25 @@ public final class Settings {
         textUpsideDown = bool(p, "textUpsideDown", textUpsideDown);
         textShadow = bool(p, "textShadow", textShadow);
         textWaveAmplitude = decimal(p, "textWaveAmplitude", textWaveAmplitude, 1, 8);
+        statusList = bool(p, "statusList", statusList);
+        statusListPosition = oneOf(p, "statusListPosition", statusListPosition, EffectLayout.POSITIONS);
+        statusListNames = bool(p, "statusListNames", statusListNames);
+        statusListBackground = bool(p, "statusListBackground", statusListBackground);
+        statusListBlinkSeconds = number(p, "statusListBlinkSeconds", statusListBlinkSeconds, -1, 60);
+        statusListBlinkIcon = bool(p, "statusListBlinkIcon", statusListBlinkIcon);
+        statusListNameColor = oneOf(p, "statusListNameColor", statusListNameColor, COLORS);
+        statusListTimeColor = oneOf(p, "statusListTimeColor", statusListTimeColor, COLORS);
+        statusListXOffset = number(p, "statusListXOffset", statusListXOffset, -10000, 10000);
+        statusListYOffset = number(p, "statusListYOffset", statusListYOffset, -10000, 10000);
+        statusListBottomCenterOffset =
+                number(p, "statusListBottomCenterOffset", statusListBottomCenterOffset, -10000, 10000);
+        statusListOffsetCenter = bool(p, "statusListOffsetCenter", statusListOffsetCenter);
+        statusListOffsetMiddle = bool(p, "statusListOffsetMiddle", statusListOffsetMiddle);
+        statusListInChat = bool(p, "statusListInChat", statusListInChat);
+        statusListHidesInventoryEffects =
+                bool(p, "statusListHidesInventoryEffects", statusListHidesInventoryEffects);
+        statusListHidesVanillaIcons = bool(p, "statusListHidesVanillaIcons", statusListHidesVanillaIcons);
+        statusListWithOtherHuds = bool(p, "statusListWithOtherHuds", statusListWithOtherHuds);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -134,6 +175,13 @@ public final class Settings {
         if (value.equalsIgnoreCase("true")) return true;
         if (value.equalsIgnoreCase("false")) return false;
         return fallback;
+    }
+
+    private static String oneOf(Properties p, String key, String fallback, List<String> allowed) {
+        String value = p.getProperty(key);
+        if (value == null) return fallback;
+        value = value.trim().toLowerCase(Locale.ROOT);
+        return allowed.contains(value) ? value : fallback;
     }
 
     private static double decimal(Properties p, String key, double fallback, double min, double max) {
@@ -305,7 +353,39 @@ public final class Settings {
                 "textUpsideDown=" + textUpsideDown,
                 "textShadow=" + textShadow,
                 "# How far waving text moves (1-8).",
-                "textWaveAmplitude=" + textWaveAmplitude));
+                "textWaveAmplitude=" + textWaveAmplitude,
+                "",
+                "# Your status effects with names and time left, as Status Effect HUD shows them on 1.7.10.",
+                "statusList=" + statusList,
+                "# topleft, topcenter, topright, middleleft, middlecenter, middleright, bottomleft, bottomcenter,",
+                "# bottomright.",
+                "statusListPosition=" + statusListPosition,
+                "statusListNames=" + statusListNames,
+                "# The inventory's effect box behind each row.",
+                "statusListBackground=" + statusListBackground,
+                "# The time blinks from this many seconds left (-1 to 60, -1 never). Effects of 20 seconds or less do not",
+                "# blink.",
+                "statusListBlinkSeconds=" + statusListBlinkSeconds,
+                "statusListBlinkIcon=" + statusListBlinkIcon,
+                "# Chat color codes, 0-9 and a-f.",
+                "statusListNameColor=" + statusListNameColor,
+                "statusListTimeColor=" + statusListTimeColor,
+                "# Distance from the screen edges the position names.",
+                "statusListXOffset=" + statusListXOffset,
+                "statusListYOffset=" + statusListYOffset,
+                "# Used instead of statusListYOffset at bottomcenter, to stay above the hotbar.",
+                "statusListBottomCenterOffset=" + statusListBottomCenterOffset,
+                "# Apply the offsets to centered and middle positions too.",
+                "statusListOffsetCenter=" + statusListOffsetCenter,
+                "statusListOffsetMiddle=" + statusListOffsetMiddle,
+                "statusListInChat=" + statusListInChat,
+                "# Hide the effect list beside the inventory.",
+                "statusListHidesInventoryEffects=" + statusListHidesInventoryEffects,
+                "# Hide the effect icons in the top right corner.",
+                "statusListHidesVanillaIcons=" + statusListHidesVanillaIcons,
+                "# Dashboard and InGame Info show your effects themselves, so with either installed the list stays off",
+                "# unless this is true.",
+                "statusListWithOtherHuds=" + statusListWithOtherHuds));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {

@@ -3,11 +3,15 @@ package gtnhqol.mishmash.fabric;
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
+import gtnhqol.mishmash.effects.client.StatusList;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 //#if <=1.21.1
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 //#else
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.resources.Identifier;
 //#endif
 import net.minecraft.client.KeyMapping;
@@ -33,5 +37,19 @@ public final class FabricClient implements ClientModInitializer {
                 InputConstants.Type.KEYBOARD, unbound, category));
         //#endif
         Mishmash.load("pickup into inventory", () -> FabricPickup.client(category));
+        Mishmash.load("status effect list", FabricClient::statusList);
+    }
+
+    private static void statusList() {
+        FabricLoader loader = FabricLoader.getInstance();
+        StatusList.otherHud = loader.isModLoaded("dashboard") || loader.isModLoaded("ingameinfoxml");
+        //#if <=1.21.1
+        HudRenderCallback.EVENT.register((graphics, delta) -> StatusList.draw(graphics));
+        //#elif <=26.3
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(Mishmash.MODID, "status_list"),
+                (graphics, delta) -> StatusList.draw(graphics));
+        //#else
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(Mishmash.MODID, "status_list"), StatusList::draw);
+        //#endif
     }
 }

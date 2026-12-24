@@ -4,12 +4,10 @@ import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
-//#if <=26.3
+import gtnhqol.mishmash.effects.client.StatusList;
 import net.neoforged.fml.ModList;
-//#endif
 //#if 1.21.1
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraft.resources.ResourceLocation;
 //#endif
 import net.minecraft.client.KeyMapping;
 //#if >=26.1.2
@@ -19,7 +17,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 
@@ -54,5 +54,22 @@ public final class NeoForgeClient {
         });
         //#endif
         Mishmash.load("pickup into inventory", () -> NeoForgePickup.client(modBus, category));
+        Mishmash.load("status effect list", () -> statusList(modBus));
+    }
+
+    private static void statusList(IEventBus modBus) {
+        StatusList.otherHud = ModList.get().isLoaded("dashboard") || ModList.get().isLoaded("ingameinfoxml");
+        StatusList.shownByGame = effect -> IClientMobEffectExtensions.of(effect).isVisibleInGui(effect);
+        //#if 1.21.1
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mishmash.MODID, "status_list");
+        //#else
+        Identifier id = Identifier.fromNamespaceAndPath(Mishmash.MODID, "status_list");
+        //#endif
+        //#if <=26.3
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(id,
+                (graphics, delta) -> StatusList.draw(graphics)));
+        //#else
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(id, StatusList::draw));
+        //#endif
     }
 }

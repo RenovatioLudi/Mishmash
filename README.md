@@ -34,6 +34,7 @@ Defaults are what a GT New Horizons player sees.
 - In the multiplayer screen, the list over a server's player count shows each player's face. It is fetched from
   Mojang, so a player with a default skin or on an offline server has none.
 - Colour and effect codes typed with `&` work as they do in GT New Horizons; see "Text codes" below.
+- Your status effects are listed on screen with their names and time left; see "Status effect list" below.
 
 ## Text codes
 The codes work wherever the game shows formatted text, such as chat, item names and signs. A one-line text box, such as
@@ -51,6 +52,18 @@ the chat input, shows them as typed. The sign editor applies them as you type.
 
 Write `\&` for a plain `&` that would otherwise be read as a code, as in `R\&D`. Each effect has its own setting. Other
 players see the effects only if they have Mishmash too; without it they see the codes.
+
+## Status effect list
+The list works like bspkrs' Status Effect HUD does on 1.7.10. It sits at the middle of the right edge, and the time and
+icon blink during the last 10 seconds. Effects that lasted 20 seconds or less don't blink. In the config screen you can
+move it to any of nine positions, add the inventory's effect box behind each row, change the colours and the blink time,
+or turn it off.
+
+While the list is on, the effect icons in the top right corner and the effect list beside the inventory are hidden.
+Each has its own setting.
+
+Dashboard and InGame Info XML show your effects themselves, so with either one
+installed the list stays off unless you turn on "Show with other HUD mods".
 
 ## Settings
 Every feature can be turned off, and the numbers above can be changed. Use the "Config" button in the mod list
@@ -82,6 +95,9 @@ The faces in the server list are a port of that part of TabFaces by jack (LGPL-3
 
 The question before closing follows the one in GT New Horizons' core mod
 ([NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod)), written again for modern Minecraft.
+
+The status effect list behaves like [Status Effect HUD](https://github.com/bspkrs/StatusEffectHUD) by bspkrs. It has
+its own code and uses nothing from that mod.
 
 The text codes are based on [Angelica](https://github.com/GTNewHorizons/Angelica) by the GT New Horizons Team
 (LGPL-3.0).

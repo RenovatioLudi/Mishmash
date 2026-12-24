@@ -4,13 +4,17 @@ import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
+import gtnhqol.mishmash.effects.client.StatusList;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.IExtensionPoint;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -41,6 +45,14 @@ public final class ForgeEntry {
             ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Mishmash.load("pickup into inventory", () -> ForgePickupClient.init(modBus));
+            Mishmash.load("status effect list", () -> statusList(modBus));
+        }
+
+        private static void statusList(IEventBus modBus) {
+            StatusList.otherHud = ModList.get().isLoaded("dashboard") || ModList.get().isLoaded("ingameinfoxml");
+            StatusList.shownByGame = effect -> IClientMobEffectExtensions.of(effect).isVisibleInGui(effect);
+            modBus.addListener((RegisterGuiOverlaysEvent e) -> e.registerAboveAll("status_list",
+                    (gui, graphics, partialTick, width, height) -> StatusList.draw(graphics)));
         }
     }
 }

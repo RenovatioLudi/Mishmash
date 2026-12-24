@@ -1,6 +1,7 @@
 package gtnhqol.mishmash.client;
 
 import gtnhqol.mishmash.Mishmash;
+import gtnhqol.mishmash.effects.EffectLayout;
 import gtnhqol.mishmash.pickup.client.PickupClient;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -76,6 +77,14 @@ public final class ConfigScreen extends Screen {
                 button.setMessage(label(name, flipped));
             }).bounds(left, y, 310, 20).tooltip(tooltip).build();
             addRenderableWidget(toggle);
+        } else if (key.equals("statusListPosition")) {
+            Button next = Button.builder(position(name, value), button -> {
+                List<String> all = EffectLayout.POSITIONS;
+                String after = all.get((all.indexOf(values.get(key)) + 1) % all.size());
+                values.put(key, after);
+                button.setMessage(position(name, after));
+            }).bounds(left, y, 310, 20).tooltip(tooltip).build();
+            addRenderableWidget(next);
         } else {
             addRenderableWidget(new StringWidget(left, y + 6, 240, 9, name, font));
             EditBox box = new EditBox(font, left + 250, y, 60, 20, name);
@@ -91,6 +100,10 @@ public final class ConfigScreen extends Screen {
     private static Component label(Component name, String value) {
         return CommonComponents.optionNameValue(name,
                 value.equals("true") ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF);
+    }
+
+    private static Component position(Component name, String value) {
+        return CommonComponents.optionNameValue(name, Component.translatable("mishmash.position." + value));
     }
 
     private void turn(int by) {
