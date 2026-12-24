@@ -2,6 +2,9 @@ package gtnhqol.mishmash.fabric;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.usekeys.UseKeys;
+//#if <=1.21.1
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+//#endif
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //#if <=1.21.1
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -26,6 +29,11 @@ final class FabricUseKeys {
         UseKeys.pearl = register(UseKeys.KEY_PEARL, InputConstants.KEY_C, category);
         UseKeys.torch = register(UseKeys.KEY_TORCH, InputConstants.UNKNOWN.getValue(), category);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> UseKeys.onClientTick());
+        //#if <=1.21.1
+        // Without an options.txt (first launch) the game never rebuilds the key table, so KeyMappingMixin
+        // would not get its turn to hand shared keys over.
+        ClientLifecycleEvents.CLIENT_STARTED.register(mc -> KeyMapping.resetMapping());
+        //#endif
     }
 
     //#if <=1.21.1
