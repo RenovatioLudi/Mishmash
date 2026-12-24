@@ -1,4 +1,4 @@
-"""The single tree's preprocessor (shared by gen.py, merge.py and add_version.py).
+"""The single tree's preprocessor (shared by gen.py and add_version.py).
 
 Source layout (the template folder):
   versions.txt            the Minecraft versions, oldest first: "<mc> <its generated tree, relative to this folder>"

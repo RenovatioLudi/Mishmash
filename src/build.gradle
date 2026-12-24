@@ -6,15 +6,6 @@
 allprojects {
     group = mod_group_id
     version = mod_version
-
-    // JEI's API jars. The mod compiles against them and never bundles them. NEI Rewrite implements the same API, so
-    // the hovered-item lookup works with either one installed.
-    repositories {
-        maven {
-            url = 'https://maven.blamejared.com'
-            content { includeGroup 'mezz.jei' }
-        }
-    }
 }
 
 // Every jar carries the mod's license texts and third-party notices (their licenses require it), with the mod id in each

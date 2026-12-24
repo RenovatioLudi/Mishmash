@@ -13,7 +13,6 @@ out/
 !**/src/**/out/
 
 .run/
-run-smoketest/
 logs/
 
 ### Eclipse ###

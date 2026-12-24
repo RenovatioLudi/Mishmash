@@ -30,6 +30,8 @@ public final class ReplyCommand {
     private static WeakReference<ClientPacketListener> heardOn = new WeakReference<>(null);
     /** The "r" this added to the command list, so that the chat box does not mark it as unknown. */
     private static CommandNode<?> ownNode;
+    /** The last command list a server sent. */
+    private static WeakReference<CommandDispatcher<?>> received = new WeakReference<>(null);
 
     private ReplyCommand() {
     }
@@ -117,7 +119,8 @@ public final class ReplyCommand {
         String text = ReplyLine.text(command);
         if (text == null || !Mishmash.settings.replyCommand) return false;
         CommandDispatcher<?> commands = commandList(connection);
-        if (commands == null) return false;
+        // without a list from the server there is no telling whether it has its own /r, so the command goes to it
+        if (commands == null || received.get() != commands) return false;
         CommandNode<?> node = commands.getRoot().getChild("r");
         // the server, or another mod, has its own /r
         if (node != null && node != ownNode) return false;
@@ -151,6 +154,7 @@ public final class ReplyCommand {
 
     /** Adds "r" to a freshly received command list, unless it has one. */
     public static <S> void addNode(CommandDispatcher<S> commands) {
+        received = new WeakReference<>(commands);
         if (!Mishmash.settings.replyCommand || commands.getRoot().getChild("r") != null) return;
         commands.register(LiteralArgumentBuilder.<S>literal("r")
                 .then(RequiredArgumentBuilder.<S, String>argument("message", StringArgumentType.greedyString())));

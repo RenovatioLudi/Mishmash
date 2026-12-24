@@ -4,6 +4,8 @@ Small quality of life features in one mod, for Minecraft 1.20.1 (Forge, Fabric) 
 26.4 (NeoForge, Fabric). Most come from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge).
 Not affiliated with the GTNH team.
 
+The Fabric jars need Fabric API.
+
 Nearly everything works on your side alone. Pickup into inventory also needs Mishmash on the server; players without it
 can still join that server, and you can join servers without it.
 
@@ -12,7 +14,8 @@ Defaults are what a GT New Horizons player sees.
 
 - Picked-up items fill the main inventory before they fill empty hotbar slots. Turn it on or off with `/pickupinv`,
   in the config screen, or with a key you bind under Controls > Mishmash.
-- Sent chat and commands are still there after a restart, kept separately for each world and server. The last 50 are
+- Sent chat and commands are still there after a restart, kept separately for each world and server (servers are told apart by
+  their name in the server list). The last 50 are
   kept, in `localdata/command_history/` in the game folder.
 - Chat keeps 8191 lines instead of 100.
 - While chat is closed, the lines have no dark box behind them.
@@ -71,11 +74,13 @@ installed the list stays off unless you turn on "Show with other HUD mods".
 ## Settings
 Every feature can be turned off, and the numbers above can be changed. Use the "Config" button in the mod list
 (NeoForge and Forge) or in [Mod Menu](https://modrinth.com/mod/modmenu) (Fabric), or edit
-`config/mishmash.properties`, which is written on the first start with a comment on each setting. The file is read
+`config/mishmash.properties`, which is written on the first start with comments explaining the
+settings. The file is read
 when the game starts. The config screen is in English only.
 
-A server reads the same file, and only the pickup settings matter there: `pickupIntoInventory` is the default for
-players who haven't chosen, `allowPlayerOverride=false` puts it on everyone, and `allowHotbarWhenInventoryFull=false`
+A server reads the same file, and only the pickup settings matter there. Players with Mishmash bring their own choice,
+so `pickupIntoInventory` only covers players without it who haven't chosen. `allowPlayerOverride=false` puts it on
+everyone, and `allowHotbarWhenInventoryFull=false`
 leaves items on the ground once the main inventory is full.
 
 ## Good to know
@@ -106,7 +111,8 @@ The text codes are based on [Angelica](https://github.com/GTNewHorizons/Angelica
 (LGPL-3.0).
 
 ## Building
-`tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
+You need Python 3, bash and JDK 25; Gradle downloads the older JDKs and everything else it needs.
+`tools/build.sh all` builds every version and `tools/build.sh 26.2` builds one. The jars land in `dist/dev/`.
 
 ## License
 LGPL-3.0; see `LICENSE` and `COPYING`. The pickup code comes from an MIT project, and its notice is in

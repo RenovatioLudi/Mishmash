@@ -141,23 +141,30 @@ public final class TextCodes {
             case 'z': return code(options.wave() ? Kind.WAVE : Kind.NONE, letter);
             case 'v': return code(options.upsideDown() ? Kind.UPSIDE_DOWN : Kind.NONE, letter);
             case 'x': {
-                int rgb = options.rgb() ? pairs(s, at + 1) : -1;
-                return rgb < 0 ? code(Kind.NONE, letter) : new Code(Kind.HEX, 12, letter, rgb, 0);
+                int rgb = pairs(s, at + 1);
+                if (rgb < 0) return code(Kind.NONE, letter);
+                // switched off, the digits are still part of the code and must not be read as colours of their own
+                return options.rgb() ? new Code(Kind.HEX, 12, letter, rgb, 0) : skip(12, letter);
             }
             case 'u': {
-                if (!options.shadow()) return code(Kind.NONE, letter);
                 int rgb = sectionHex(s, at + 1);
+                if (!options.shadow()) return rgb < 0 ? code(Kind.NONE, letter) : skip(HEX_LENGTH, letter);
                 return rgb < 0 ? code(Kind.SHADOW_TOGGLE, letter) : new Code(Kind.SHADOW_COLOR, HEX_LENGTH, letter, rgb, 0);
             }
             case 'g': {
-                if (!options.gradient()) return code(Kind.NONE, letter);
                 int from = sectionHex(s, at + 1);
                 int to = sectionHex(s, at + 1 + HEX_LENGTH);
-                return from < 0 || to < 0 ? code(Kind.NONE, letter)
-                        : new Code(Kind.GRADIENT, HEX_LENGTH * 2, letter, from, to);
+                if (from < 0 || to < 0) return code(Kind.NONE, letter);
+                return options.gradient() ? new Code(Kind.GRADIENT, HEX_LENGTH * 2, letter, from, to)
+                        : skip(HEX_LENGTH * 2, letter);
             }
             default: return code(Kind.NONE, letter);
         }
+    }
+
+    /** A switched-off code that takes {@code extra} characters with it. */
+    private static Code skip(int extra, char letter) {
+        return new Code(Kind.NONE, extra, letter, 0, 0);
     }
 
     private static Code code(Kind kind, char letter) {
