@@ -121,5 +121,8 @@
   "mishmash.position.middleright": "Middle right",
   "mishmash.position.bottomleft": "Bottom left",
   "mishmash.position.bottomcenter": "Bottom center",
-  "mishmash.position.bottomright": "Bottom right"
+  "mishmash.position.bottomright": "Bottom right",
+  "mishmash.option.chatWaypoints": "Waypoints from chat",
+  "mishmash.option.chatWaypoints.tooltip": "Click coordinates in chat to add a waypoint. Needs Xaero's Minimap or JourneyMap.",
+  "mishmash.waypoint.hover": "Click to add a waypoint"
 }

@@ -5,6 +5,7 @@ import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
 import gtnhqol.mishmash.effects.client.StatusList;
+import gtnhqol.mishmash.waypoints.client.ChatWaypoints;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
@@ -46,6 +47,11 @@ public final class ForgeEntry {
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Mishmash.load("pickup into inventory", () -> ForgePickupClient.init(modBus));
             Mishmash.load("status effect list", () -> statusList(modBus));
+            Mishmash.load("waypoints from chat", () -> {
+                ChatWaypoints.xaero = ModList.get().isLoaded("xaerominimap")
+                        || ModList.get().isLoaded("xaerominimapfair");
+                ChatWaypoints.journeyMap = ModList.get().isLoaded("journeymap");
+            });
         }
 
         private static void statusList(IEventBus modBus) {

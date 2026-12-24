@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.effects.client.StatusList;
+import gtnhqol.mishmash.waypoints.client.ChatWaypoints;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 //#if <=1.21.1
@@ -38,6 +39,11 @@ public final class FabricClient implements ClientModInitializer {
         //#endif
         Mishmash.load("pickup into inventory", () -> FabricPickup.client(category));
         Mishmash.load("status effect list", FabricClient::statusList);
+        Mishmash.load("waypoints from chat", () -> {
+            FabricLoader loader = FabricLoader.getInstance();
+            ChatWaypoints.xaero = loader.isModLoaded("xaerominimap") || loader.isModLoaded("xaerominimapfair");
+            ChatWaypoints.journeyMap = loader.isModLoaded("journeymap");
+        });
     }
 
     private static void statusList() {

@@ -5,6 +5,7 @@ import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
 import gtnhqol.mishmash.effects.client.StatusList;
+import gtnhqol.mishmash.waypoints.client.ChatWaypoints;
 import net.neoforged.fml.ModList;
 //#if 1.21.1
 import net.minecraft.resources.ResourceLocation;
@@ -55,6 +56,10 @@ public final class NeoForgeClient {
         //#endif
         Mishmash.load("pickup into inventory", () -> NeoForgePickup.client(modBus, category));
         Mishmash.load("status effect list", () -> statusList(modBus));
+        Mishmash.load("waypoints from chat", () -> {
+            ChatWaypoints.xaero = ModList.get().isLoaded("xaerominimap") || ModList.get().isLoaded("xaerominimapfair");
+            ChatWaypoints.journeyMap = ModList.get().isLoaded("journeymap");
+        });
     }
 
     private static void statusList(IEventBus modBus) {

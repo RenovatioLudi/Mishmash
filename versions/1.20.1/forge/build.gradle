@@ -45,6 +45,7 @@ mixin {
     config "${mod_id}.tabfaces.mixins.json"
     config "${mod_id}.text.mixins.json"
     config "${mod_id}.effects.mixins.json"
+    config "${mod_id}.waypoints.mixins.json"
 }
 
 dependencies {
@@ -60,7 +61,7 @@ dependencies {
 }
 
 tasks.named('jar', Jar) {
-    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.pickup.mixins.json,${mod_id}.tabfaces.mixins.json,${mod_id}.text.mixins.json,${mod_id}.effects.mixins.json"])
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.pickup.mixins.json,${mod_id}.tabfaces.mixins.json,${mod_id}.text.mixins.json,${mod_id}.effects.mixins.json,${mod_id}.waypoints.mixins.json"])
 }
 
 // Fills ${...} in mods.toml from gradle.properties

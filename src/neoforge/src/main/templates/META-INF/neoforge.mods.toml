@@ -46,3 +46,6 @@ config="mishmash.text.mixins.json"
 
 [[mixins]]
 config="mishmash.effects.mixins.json"
+
+[[mixins]]
+config="mishmash.waypoints.mixins.json"

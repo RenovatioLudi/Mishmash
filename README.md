@@ -35,6 +35,9 @@ Defaults are what a GT New Horizons player sees.
   Mojang, so a player with a default skin or on an offline server has none.
 - Colour and effect codes typed with `&` work as they do in GT New Horizons; see "Text codes" below.
 - Your status effects are listed on screen with their names and time left; see "Status effect list" below.
+- With Xaero's Minimap or JourneyMap installed, coordinates in chat are clickable. A click opens that mod's screen for
+  a new waypoint with the numbers filled in. It works on `x: 100, z: -200` and on three plain numbers like
+  `100 64 -200`.
 
 ## Text codes
 The codes work wherever the game shows formatted text, such as chat, item names and signs. A one-line text box, such as

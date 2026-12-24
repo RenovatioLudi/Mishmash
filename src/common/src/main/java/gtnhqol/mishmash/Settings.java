@@ -81,6 +81,7 @@ public final class Settings {
     public boolean statusListHidesInventoryEffects = true;
     public boolean statusListHidesVanillaIcons = true;
     public boolean statusListWithOtherHuds = false;
+    public boolean chatWaypoints = true;
 
     private final Path file;
     private final Consumer<String> warn;
@@ -166,6 +167,7 @@ public final class Settings {
                 bool(p, "statusListHidesInventoryEffects", statusListHidesInventoryEffects);
         statusListHidesVanillaIcons = bool(p, "statusListHidesVanillaIcons", statusListHidesVanillaIcons);
         statusListWithOtherHuds = bool(p, "statusListWithOtherHuds", statusListWithOtherHuds);
+        chatWaypoints = bool(p, "chatWaypoints", chatWaypoints);
     }
 
     private static boolean bool(Properties p, String key, boolean fallback) {
@@ -385,7 +387,10 @@ public final class Settings {
                 "statusListHidesVanillaIcons=" + statusListHidesVanillaIcons,
                 "# Dashboard and InGame Info show your effects themselves, so with either installed the list stays off",
                 "# unless this is true.",
-                "statusListWithOtherHuds=" + statusListWithOtherHuds));
+                "statusListWithOtherHuds=" + statusListWithOtherHuds,
+                "",
+                "# Click coordinates in chat to add a waypoint, with Xaero's Minimap or JourneyMap installed.",
+                "chatWaypoints=" + chatWaypoints));
     }
 
     private static void write(Path file, List<String> lines) throws IOException {

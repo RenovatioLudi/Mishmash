@@ -9,4 +9,5 @@
 - Faces in the multiplayer screen's player list, from TabFaces.
 - Colour, gradient, rainbow, wave, upside-down and shadow codes typed with `&`, from Angelica.
 - A list of your status effects with names and time left, which blinks before an effect runs out.
+- Click coordinates in chat to add a waypoint in Xaero's Minimap or JourneyMap.
 - Each feature stands alone: if another mod stops one from loading, the rest still work.
