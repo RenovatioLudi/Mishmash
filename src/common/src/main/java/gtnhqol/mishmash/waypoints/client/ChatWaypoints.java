@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -47,7 +46,7 @@ public final class ChatWaypoints {
         if (line.contains("xaero-waypoint:") || line.contains("xaero_waypoint")) return message;
 
         List<ChatCoordinates.Found> found = new ArrayList<>(ChatCoordinates.find(line));
-        found.removeIf(at -> linkedAlready(runs, at) || !xaero && at.labelled() && inBrackets(line, at));
+        found.removeIf(at -> linkedAlready(runs, at) || !xaero && ChatCoordinates.journeyMapLinks(line, at));
         if (found.isEmpty()) return message;
 
         String sender = ChatCoordinates.sender(line);
@@ -56,7 +55,7 @@ public final class ChatWaypoints {
         for (Run run : runs) {
             int end = offset + run.text().length();
             int from = offset;
-            // a section-sign code earlier in the run still colours what comes after a cut
+            // a colour code earlier in the run still colours what comes after a cut
             String codes = "";
             for (ChatCoordinates.Found at : found) {
                 int start = Math.max(at.start(), from);
@@ -74,15 +73,8 @@ public final class ChatWaypoints {
 
     private static String add(MutableComponent out, String codes, String text, Style style) {
         out.append(Component.literal(codes + text).withStyle(style));
-        String now = codes;
-        for (int i = 0; i + 1 < text.length(); i++) {
-            if (text.charAt(i) != '\u00a7') continue;
-            char code = Character.toLowerCase(text.charAt(i + 1));
-            // a colour or a reset ends the styles before it
-            boolean restarts = "0123456789abcdefr".indexOf(code) >= 0;
-            now = (restarts ? "" : now) + "\u00a7" + code;
-        }
-        return now;
+        return ChatCoordinates.codesAfter(codes, text,
+                Mishmash.settings.styledText && Mishmash.settings.textAmpersandCodes);
     }
 
     private static boolean linkedAlready(List<Run> runs, ChatCoordinates.Found at) {
@@ -95,15 +87,10 @@ public final class ChatWaypoints {
         return false;
     }
 
-    private static boolean inBrackets(String line, ChatCoordinates.Found at) {
-        int open = line.lastIndexOf('[', at.start());
-        return open >= 0 && line.indexOf(']', open) >= at.end();
-    }
-
     private static Style linked(Style style, String sender, ChatCoordinates.Found at) {
         String command = xaero
                 ? ChatCoordinates.xaeroCommand(sender, at)
-                : ChatCoordinates.journeyMapCommand(sender, at, dimension());
+                : ChatCoordinates.journeyMapCommand(sender, at);
         Component hover = Component.translatable("mishmash.waypoint.hover").withStyle(ChatFormatting.GREEN);
         //#if <=1.21.1
         return style.withUnderlined(true)
@@ -113,16 +100,6 @@ public final class ChatWaypoints {
         return style.withUnderlined(true)
                 .withClickEvent(new ClickEvent.RunCommand(command))
                 .withHoverEvent(new HoverEvent.ShowText(hover));
-        //#endif
-    }
-
-    private static String dimension() {
-        //#if <=1.21.1
-        return Minecraft.getInstance().level == null ? "minecraft:overworld"
-                : Minecraft.getInstance().level.dimension().location().toString();
-        //#else
-        return Minecraft.getInstance().level == null ? "minecraft:overworld"
-                : Minecraft.getInstance().level.dimension().identifier().toString();
         //#endif
     }
 }
