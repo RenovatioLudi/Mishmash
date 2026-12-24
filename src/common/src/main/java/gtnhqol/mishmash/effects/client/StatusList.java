@@ -128,10 +128,11 @@ public final class StatusList {
     private static boolean debugShown(Minecraft minecraft) {
         //#if 1.20.1
         return minecraft.options.renderDebug;
-        //#elif <=26.1.2
+        //#elif 1.21.1
         return minecraft.gui.getDebugOverlay().showDebugScreen();
         //#else
-        return minecraft.gui.hud.getDebugOverlay().showDebugScreen();
+        // F3 itself: showDebugScreen() is also true for hitboxes, chunk borders or any line set to always show
+        return minecraft.debugEntries.isOverlayVisible();
         //#endif
     }
 
