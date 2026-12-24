@@ -11,8 +11,12 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModList;
@@ -59,6 +63,13 @@ public final class ForgeEntry {
             StatusList.shownByGame = effect -> IClientMobEffectExtensions.of(effect).isVisibleInGui(effect);
             modBus.addListener((RegisterGuiOverlaysEvent e) -> e.registerAboveAll("status_list",
                     (gui, graphics, partialTick, width, height) -> StatusList.draw(graphics)));
+            // the whole overlay of vanilla's icons, not only the method that draws it: Forge tells mods afterwards that
+            // the overlay was drawn, and Xaero's Minimap moves down on hearing that
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (RenderGuiOverlayEvent.Pre e) -> {
+                if (e.getOverlay().id().equals(VanillaGuiOverlay.POTION_ICONS.id()) && StatusList.hidesVanillaIcons()) {
+                    e.setCanceled(true);
+                }
+            });
         }
     }
 }

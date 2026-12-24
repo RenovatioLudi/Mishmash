@@ -4,6 +4,7 @@
   "package": "gtnhqol.mishmash.text.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ChatWrapMixin",
     "EditBoxMixin",
     "GlyphEffectsMixin",
     "GlyphFlipMixin",

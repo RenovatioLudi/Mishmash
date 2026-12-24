@@ -15,14 +15,30 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 //#endif
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+//#if <=26.3
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+//#else
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+//#endif
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+//#if <=26.3
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+//#else
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+//#endif
 import net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+//#if <=26.3
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+//#else
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
+//#endif
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** The client half of the NeoForge entry point; {@link NeoForgeEntry} is the other. */
 @Mod(value = Mishmash.MODID, dist = Dist.CLIENT)
@@ -74,7 +90,19 @@ public final class NeoForgeClient {
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(id,
                 (graphics, delta) -> StatusList.draw(graphics)));
         //#else
-        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(id, StatusList::draw));
+        // NeoForge renamed its GUI layers to HUD layers during the 26.4 betas
+        modBus.addListener((RegisterHudLayersEvent e) -> e.registerAboveAll(id, StatusList::draw));
+        //#endif
+        // the whole layer of vanilla's icons, not only the method that draws it: NeoForge tells mods afterwards that
+        // the layer was drawn, and Xaero's Minimap moves down on hearing that
+        //#if <=26.3
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (RenderGuiLayerEvent.Pre e) -> {
+            if (e.getName().equals(VanillaGuiLayers.EFFECTS) && StatusList.hidesVanillaIcons()) e.setCanceled(true);
+        });
+        //#else
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (RenderHudLayerEvent.Pre e) -> {
+            if (e.getName().equals(VanillaHudLayers.EFFECTS) && StatusList.hidesVanillaIcons()) e.setCanceled(true);
+        });
         //#endif
     }
 }

@@ -67,6 +67,11 @@ public final class StatusList {
         return settings.statusList && (!otherHud || settings.statusListWithOtherHuds);
     }
 
+    /** Whether vanilla's effect icons are left out, the list taking their place. */
+    public static boolean hidesVanillaIcons() {
+        return on() && Mishmash.settings.statusListHidesVanillaIcons;
+    }
+
     //#if <=1.21.1
     public static void draw(GuiGraphics graphics) {
     //#else

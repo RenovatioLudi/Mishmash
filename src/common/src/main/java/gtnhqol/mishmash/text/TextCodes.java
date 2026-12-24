@@ -62,7 +62,8 @@ public final class TextCodes {
             if (ampersand && c == '&' && i + 1 < length) {
                 if (i > start && s.charAt(i - 1) == '\\') {
                     out.setLength(out.length() - 1);
-                    put(out, source, '&', i);
+                    // the pair starts at the backslash, so a line cut there does not leave it behind
+                    put(out, source, '&', i - 1);
                     i++;
                     continue;
                 }
@@ -185,6 +186,55 @@ public final class TextCodes {
             }
         }
         return Math.max(count, 1);
+    }
+
+    /**
+     * For a chat message before it is cut into lines: {@code s} with a colour of its own in front of every character of
+     * each gradient, spaces too. Hodgepodge does this in 1.7.10 so a wrapped message stays one gradient, which is why a
+     * gradient in chat, unlike elsewhere, does reach its end colour. Returns {@code s} itself if there is none.
+     */
+    public static String spreadGradients(String s, Options options) {
+        // the colours are written as hex codes, which do nothing while those are switched off
+        if (!options.gradient() || !options.rgb()) return s;
+        String text = convert(s, 0, options.ampersand()).text();
+        StringBuilder out = new StringBuilder(text.length() * 2);
+        boolean spread = false;
+        int rgbFrom = 0;
+        int rgbTo = 0;
+        int index = 0;
+        int length = 0; // 0 outside a gradient
+        for (int i = 0; i < text.length(); ) {
+            char c = text.charAt(i);
+            if (c == SECTION && i + 1 < text.length()) {
+                Code code = parse(text, i + 1, options);
+                int end = Math.min(i + 2 + code.extra(), text.length());
+                Kind kind = code.kind();
+                if (kind == Kind.GRADIENT) {
+                    rgbFrom = code.rgb();
+                    rgbTo = code.rgbTo();
+                    index = 0;
+                    length = gradientLength(text, end, options);
+                    spread = true;
+                } else {
+                    if (kind == Kind.HEX || kind == Kind.COLOR || kind == Kind.RAINBOW || kind == Kind.RESET) length = 0;
+                    out.append(text, i, end);
+                }
+                i = end;
+            } else {
+                int end = i + Character.charCount(text.codePointAt(i));
+                if (length > 0) appendHex(out, gradient(rgbFrom, rgbTo, index++, length));
+                // a literal & must not turn into a code when this is read again
+                if (options.ampersand() && c == '&') out.append('\\');
+                out.append(text, i, end);
+                i = end;
+            }
+        }
+        return spread ? out.toString() : s;
+    }
+
+    private static void appendHex(StringBuilder out, int rgb) {
+        out.append(SECTION).append('x');
+        for (int shift = 20; shift >= 0; shift -= 4) out.append(SECTION).append(Character.forDigit(rgb >> shift & 15, 16));
     }
 
     public static int rainbow(int index) {

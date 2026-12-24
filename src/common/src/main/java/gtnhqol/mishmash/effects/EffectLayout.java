@@ -68,10 +68,16 @@ public final class EffectLayout {
         return ticksLeft % 20 < 10;
     }
 
-    /** The time left as 1.7.10 wrote it, minutes without a leading zero. */
+    /**
+     * The time left as GTNH writes it: minutes and seconds without a leading zero, as 1.7.10 did, and hours in front
+     * past an hour, as Hodgepodge has it.
+     */
     public static String time(int ticksLeft, float ticksPerSecond) {
         int seconds = (int) (ticksLeft / ticksPerSecond);
-        return seconds / 60 + (seconds % 60 < 10 ? ":0" : ":") + seconds % 60;
+        int minutes = seconds / 60;
+        String rest = (seconds % 60 < 10 ? ":0" : ":") + seconds % 60;
+        if (minutes < 60) return minutes + rest;
+        return minutes / 60 + (minutes % 60 < 10 ? ":0" : ":") + minutes % 60 + rest;
     }
 
     /** What follows the name: II to X, then the plain number. Level I has nothing. */

@@ -2,10 +2,15 @@ package gtnhqol.mishmash.text;
 
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.Settings;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.Unit;
 import net.minecraft.util.FormattedCharSink;
 
 /**
@@ -45,11 +50,36 @@ public final class StyledText {
         if (!settings.styledText || !((Object) current instanceof StyleFx) || readingAsTyped == Thread.currentThread()) return null;
         TextFx carried = StyleFx.of(current);
         if (carried == null && !TextCodes.needsParsing(text, start, settings.textAmpersandCodes)) return null;
-        TextCodes.Options codes = new TextCodes.Options(settings.textAmpersandCodes, settings.textRgbColors,
-                settings.textGradients, settings.textRainbow, settings.textWave, settings.textUpsideDown,
-                settings.textShadow);
+        TextCodes.Options codes = options(settings);
         TextCodes.Converted converted = TextCodes.convert(text, start, codes.ampersand());
         return new Run(converted, plain(current), plain(reset), carried, codes, sink).run();
+    }
+
+    /** A chat message on its way to being cut into lines, its gradients spread over its characters. */
+    public static FormattedText spreadChatGradients(FormattedText message) {
+        Settings settings = Mishmash.settings;
+        // the second test is for a game where the Style mixin did not apply, which would show the codes
+        if (!settings.styledText || !((Object) Style.EMPTY instanceof StyleFx)) return message;
+        TextCodes.Options codes = options(settings);
+        List<FormattedText> parts = new ArrayList<>();
+        boolean[] spread = new boolean[1];
+        FormattedText.StyledContentConsumer<Unit> read = (style, string) -> {
+            String out = TextCodes.spreadGradients(string, codes);
+            spread[0] |= !out.equals(string);
+            parts.add(FormattedText.of(out, style));
+            return Optional.empty();
+        };
+        //#if >=26.4
+        message.visitWithoutResult(read, Style.EMPTY);
+        //#else
+        message.visit(read, Style.EMPTY);
+        //#endif
+        return spread[0] ? FormattedText.composite(parts) : message;
+    }
+
+    private static TextCodes.Options options(Settings settings) {
+        return new TextCodes.Options(settings.textAmpersandCodes, settings.textRgbColors, settings.textGradients,
+                settings.textRainbow, settings.textWave, settings.textUpsideDown, settings.textShadow);
     }
 
     private static Style plain(Style style) {
