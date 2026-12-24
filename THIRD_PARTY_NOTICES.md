@@ -1,16 +1,16 @@
 # Third-party notices
 
-Mishmash is licensed under the GPL-3.0 (`LICENSE`). Parts of it come from other projects, under their own licenses.
+Mishmash is licensed under the LGPL-3.0 (`LICENSE`, which adds to the GPL-3.0 in `COPYING`). Parts of it come from other projects, under their own licenses.
 
 ## Hodgepodge
 
 https://github.com/GTNewHorizons/Hodgepodge, by mitchej123 and the GT New Horizons Team. LGPL-3.0; the text is in
-`COPYING.LESSER`. Most of the chat, sound, screen and placing features, their setting names, their translations and
+`LICENSE`. Most of the chat, sound, screen and placing features, their setting names, their translations and
 the history file naming. Changed in December 2026: rewritten for Minecraft 1.20.1 and newer.
 
 ## TabFaces
 
-TabFaces for Minecraft 1.7.10, by jack. LGPL-3.0; the text is in `COPYING.LESSER`. The faces in the server list.
+TabFaces for Minecraft 1.7.10, by jack. LGPL-3.0; the text is in `LICENSE`. The faces in the server list.
 Changed in December 2026: rewritten for Minecraft 1.20.1 and newer.
 
 ## Pickup Into Inventory
@@ -44,6 +44,6 @@ SOFTWARE.
 
 ## Angelica
 
-https://github.com/GTNewHorizons/Angelica, by the GT New Horizons Team. LGPL-3.0; the text is in `COPYING.LESSER`.
+https://github.com/GTNewHorizons/Angelica, by the GT New Horizons Team. LGPL-3.0; the text is in `LICENSE`.
 The styled text codes. Changed in December 2026: rewritten for Minecraft 1.20.1 and newer.
 

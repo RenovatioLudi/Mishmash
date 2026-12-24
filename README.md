@@ -109,5 +109,6 @@ The text codes are based on [Angelica](https://github.com/GTNewHorizons/Angelica
 `tools/build.sh all` builds every version. The jars to test land in `dist/dev/`. `tools/build.sh 26.2` builds one.
 
 ## License
-GPL-3.0. Parts come from projects under the LGPL-3.0 and MIT; see `THIRD_PARTY_NOTICES.md`. The Forge 1.20.1 jar
+LGPL-3.0; see `LICENSE` and `COPYING`. The pickup code comes from an MIT project, and its notice is in
+`THIRD_PARTY_NOTICES.md`. The Forge 1.20.1 jar
 contains [MixinExtras](https://github.com/LlamaLad7/MixinExtras) (MIT).
