@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.pickup.client.PickupClient;
-import gtnhqol.mishmash.usekeys.UseKeys;
 import java.util.Map;
 import java.util.Set;
 import org.spongepowered.asm.mixin.Final;
@@ -31,8 +30,7 @@ public abstract class KeyMappingMixin {
 
     /** This mod's keys that act through consumeClick or isDown. List only this mod's own names. */
     @Unique
-    private static final Set<String> mishmash$PLAY = Set.of(UseKeys.KEY_EAT, UseKeys.KEY_DRINK, UseKeys.KEY_PEARL,
-        UseKeys.KEY_TORCH, Keys.FAST_PLACE, PickupClient.KEY_TOGGLE);
+    private static final Set<String> mishmash$PLAY = Set.of(Keys.FAST_PLACE, PickupClient.KEY_TOGGLE);
 
     /** This mod's keys that are only matched against a screen's key event or read from the keyboard. */
     @Unique

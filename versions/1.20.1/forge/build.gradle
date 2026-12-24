@@ -43,10 +43,7 @@ mixin {
     config "${mod_id}.mixins.json"
     config "${mod_id}.pickup.mixins.json"
     config "${mod_id}.tabfaces.mixins.json"
-    config "${mod_id}.usekeys.mixins.json"
     config "${mod_id}.text.mixins.json"
-    config "${mod_id}.menublur.mixins.json"
-    config "${mod_id}.f3.mixins.json"
 }
 
 dependencies {
@@ -62,7 +59,7 @@ dependencies {
 }
 
 tasks.named('jar', Jar) {
-    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.pickup.mixins.json,${mod_id}.tabfaces.mixins.json,${mod_id}.usekeys.mixins.json,${mod_id}.text.mixins.json,${mod_id}.menublur.mixins.json,${mod_id}.f3.mixins.json"])
+    manifest.attributes(['MixinConfigs': "${mod_id}.mixins.json,${mod_id}.pickup.mixins.json,${mod_id}.tabfaces.mixins.json,${mod_id}.text.mixins.json"])
 }
 
 // Fills ${...} in mods.toml from gradle.properties

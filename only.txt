@@ -4,20 +4,4 @@ neoforge/ 1.21.1 26.1.2 26.2 26.3 26.4
 common/src/main/java/gtnhqol/mishmash/client/RefreshSoundsButton.java 1.21.1 26.1.2 26.2 26.3 26.4
 common/src/main/java/gtnhqol/mishmash/mixin/WindowMixin.java 26.1.2 26.2 26.3 26.4
 common/src/main/java/gtnhqol/mishmash/mixin/CommandBoxAccessor.java 26.4
-common/src/main/java/gtnhqol/mishmash/usekeys/mixin/AxeItemAccessor.java 1.20.1 1.21.1 26.1.2 26.2
-common/src/main/java/gtnhqol/mishmash/usekeys/mixin/ShovelItemAccessor.java 1.20.1 1.21.1 26.1.2 26.2
 common/src/main/java/gtnhqol/mishmash/text/mixin/DeferredFlipMixin.java 26.1.2 26.2 26.3 26.4
-common/src/main/java/gtnhqol/mishmash/menublur/ 1.20.1
-common/src/main/java/gtnhqol/mishmash/f3/Capture.java 26.1.2 26.2 26.3
-common/src/main/java/gtnhqol/mishmash/f3/mixin/ColumnsMixin.java 26.1.2 26.2 26.3
-common/src/main/java/gtnhqol/mishmash/f3/api/ 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/legacy/ 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/KeyboardHandlerAccessor.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/LinesMixin.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/OverlayInvoker.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/GuiAccessor.java 1.20.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/DebugRendererAccessor.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/WorldOverlaysMixin.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/DebugKeysMixin.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/mixin/CrosshairEntryMixin.java 1.20.1 1.21.1
-common/src/main/java/gtnhqol/mishmash/f3/ 1.20.1 1.21.1 26.1.2 26.2 26.3

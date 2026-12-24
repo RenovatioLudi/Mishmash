@@ -9,7 +9,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-credits="Hodgepodge by mitchej123 and the GT New Horizons Team; Angelica by the GT New Horizons Team; Blur by tterrag; Pickup Into Inventory by mikkerlo; TabFaces by jack; use keys after Zyin's HUD by Zyin"
+credits="Hodgepodge by mitchej123 and the GT New Horizons Team; Angelica by the GT New Horizons Team; Pickup Into Inventory by mikkerlo; TabFaces by jack"
 description='''
 Small quality of life features, most of them from GT New Horizons' Hodgepodge, ported by ${mod_authors}. Not affiliated with the GTNH team.
 '''
@@ -42,13 +42,4 @@ config="mishmash.pickup.mixins.json"
 config="mishmash.tabfaces.mixins.json"
 
 [[mixins]]
-config="mishmash.usekeys.mixins.json"
-
-[[mixins]]
 config="mishmash.text.mixins.json"
-
-[[mixins]]
-config="mishmash.menublur.mixins.json"
-
-[[mixins]]
-config="mishmash.f3.mixins.json"
