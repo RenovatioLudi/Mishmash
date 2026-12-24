@@ -78,5 +78,5 @@
   "mishmash.option.textShadow": "Text shadows",
   "mishmash.option.textShadow.tooltip": "Turns a shadow on or off: & followed by u. Add &#RRGGBB to colour it.",
   "mishmash.option.textWaveAmplitude": "Wave height",
-  "mishmash.option.textWaveAmplitude.tooltip": "How far wavy text moves (1-8).",
+  "mishmash.option.textWaveAmplitude.tooltip": "How far wavy text moves (1-8)."
 }
