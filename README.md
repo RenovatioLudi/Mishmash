@@ -1,5 +1,7 @@
 # Mishmash
 
+[![CurseForge downloads](https://cf.way2muchnoise.eu/1899623.svg)](https://www.curseforge.com/minecraft/mc-mods/mishmash)
+
 Small quality of life features in one mod, for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and
 26.4 (NeoForge, Fabric). Most come from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge).
 Not affiliated with the GTNH team.
