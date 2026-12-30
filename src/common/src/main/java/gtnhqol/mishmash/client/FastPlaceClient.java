@@ -3,6 +3,11 @@ package gtnhqol.mishmash.client;
 import gtnhqol.mishmash.Mishmash;
 import gtnhqol.mishmash.logic.FastPlace;
 import net.minecraft.client.Minecraft;
+//#if <=1.21.1
+import net.minecraft.client.gui.GuiGraphics;
+//#else
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//#endif
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 //#if >=1.21.1
@@ -19,12 +24,16 @@ import net.minecraft.world.phys.HitResult;
 public final class FastPlaceClient {
 
     private static final FastPlace RULE = new FastPlace();
+    /** The last "enabled" or "disabled", and the client ticks it still shows for. */
+    private static Component message;
+    private static int messageTicks;
 
     private FastPlaceClient() {
     }
 
     /** Run at the start of each client tick, before the game counts down the use delay. Returns the delay to keep. */
     public static int tick(Minecraft minecraft, int delay) {
+        if (messageTicks > 0) messageTicks--;
         handleKey();
         if (!Mishmash.settings.fastBlockPlacing) return delay;
         LocalPlayer player = minecraft.player;
@@ -54,8 +63,29 @@ public final class FastPlaceClient {
         while (Keys.fastPlace.consumeClick()) {
             boolean on = !Mishmash.settings.fastBlockPlacing;
             Mishmash.settings.setFastBlockPlacing(on);
-            ClientCompat.overlayMessage(
-                    Component.translatable(on ? "key.fastBlockPlacing.enabled" : "key.fastBlockPlacing.disabled"), 40);
+            message = Component.translatable(on ? "key.fastBlockPlacing.enabled" : "key.fastBlockPlacing.disabled");
+            messageTicks = 40;
         }
+    }
+
+    /** The message above the hotbar: no shadow and no fading, so not the game's own action bar. */
+    //#if <=1.21.1
+    public static void drawMessage(GuiGraphics graphics) {
+    //#else
+    public static void drawMessage(GuiGraphicsExtractor graphics) {
+    //#endif
+        Minecraft minecraft = Minecraft.getInstance();
+        //#if <=26.1.2
+        boolean hidden = minecraft.options.hideGui;
+        //#else
+        boolean hidden = minecraft.gui.hud.isHidden();
+        //#endif
+        if (messageTicks <= 0 || hidden) return;
+        int x = (graphics.guiWidth() - minecraft.font.width(message)) / 2;
+        //#if <=1.21.1
+        graphics.drawString(minecraft.font, message, x, graphics.guiHeight() - 70, 0xFFFFFFFF, false);
+        //#else
+        graphics.text(minecraft.font, message, x, graphics.guiHeight() - 70, 0xFFFFFFFF, false);
+        //#endif
     }
 }

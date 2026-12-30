@@ -2,6 +2,7 @@ package gtnhqol.mishmash.neoforge;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
+import gtnhqol.mishmash.client.FastPlaceClient;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
 import gtnhqol.mishmash.effects.client.StatusList;
@@ -72,6 +73,7 @@ public final class NeoForgeClient {
         //#endif
         Mishmash.load("pickup into inventory", () -> NeoForgePickup.client(modBus, category));
         Mishmash.load("status effect list", () -> statusList(modBus));
+        Mishmash.load("fast placing message", () -> fastPlaceMessage(modBus));
         Mishmash.load("waypoints from chat", () -> {
             ChatWaypoints.xaero = ModList.get().isLoaded("xaerominimap") || ModList.get().isLoaded("xaerominimapfair");
             ChatWaypoints.journeyMap = ModList.get().isLoaded("journeymap");
@@ -103,6 +105,20 @@ public final class NeoForgeClient {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (RenderHudLayerEvent.Pre e) -> {
             if (e.getName().equals(VanillaHudLayers.EFFECTS) && StatusList.hidesVanillaIcons()) e.setCanceled(true);
         });
+        //#endif
+    }
+
+    private static void fastPlaceMessage(IEventBus modBus) {
+        //#if 1.21.1
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mishmash.MODID, "fast_place_message");
+        //#else
+        Identifier id = Identifier.fromNamespaceAndPath(Mishmash.MODID, "fast_place_message");
+        //#endif
+        //#if <=26.3
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(id,
+                (graphics, delta) -> FastPlaceClient.drawMessage(graphics)));
+        //#else
+        modBus.addListener((RegisterHudLayersEvent e) -> e.registerAboveAll(id, FastPlaceClient::drawMessage));
         //#endif
     }
 }

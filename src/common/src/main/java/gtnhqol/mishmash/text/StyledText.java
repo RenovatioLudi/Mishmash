@@ -5,13 +5,14 @@ import gtnhqol.mishmash.Settings;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Unit;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
+import net.minecraft.util.StringDecomposer;
 
 /**
  * Player-typed styled text. Every string the game measures, wraps or draws with formatting goes through
@@ -19,20 +20,38 @@ import net.minecraft.util.FormattedCharSink;
  */
 public final class StyledText {
 
-    /** The thread that is measuring a text box, where codes count as the characters that were typed. */
-    private static Thread readingAsTyped;
-
-    private StyledText() {
+    /** Whether {@code text} holds anything the game's own reading would not apply. */
+    public static boolean hasCodes(String text) {
+        Settings settings = Mishmash.settings;
+        return settings.styledText && TextCodes.needsParsing(text, 0, settings.textAmpersandCodes);
     }
 
-    public static <T> T asTyped(Supplier<T> read) {
-        Thread before = readingAsTyped;
-        readingAsTyped = Thread.currentThread();
-        try {
-            return read.get();
-        } finally {
-            readingAsTyped = before;
+    /**
+     * What a text box draws for {@code part}, the piece of its {@code value} starting at {@code from} (it draws the
+     * text before and after the cursor separately): the piece as it looks in the whole value, so codes on one side of
+     * the cursor still hold on the other. {@code shown} is what the box would draw; one that shows something else than
+     * what was typed, such as a masked password, is left alone.
+     */
+    public static FormattedCharSequence preview(String value, int from, String part, FormattedCharSequence shown) {
+        if (!hasCodes(value) || !value.startsWith(part, from)) {
+            return shown;
         }
+        StringBuilder seen = new StringBuilder();
+        List<Style> own = new ArrayList<>(); // the box's style for each char, such as a command's colours
+        shown.accept((index, style, codePoint) -> {
+            seen.appendCodePoint(codePoint);
+            for (int i = 0; i < Character.charCount(codePoint); i++) own.add(style);
+            return true;
+        });
+        if (!seen.toString().equals(part)) return shown;
+        int to = from + part.length();
+        return sink -> StringDecomposer.iterateFormatted(value, Style.EMPTY, (index, style, codePoint) -> {
+            if (index < from || index >= to) return true;
+            // where no code gives a colour, the box's own stays
+            Style base = own.get(index - from);
+            Style out = style.getColor() == null && base.getColor() != null ? style.withColor(base.getColor()) : style;
+            return sink.accept(index - from, out, codePoint);
+        });
     }
 
     // the settings are read as they are used, so a change on the config screen applies at once
@@ -47,7 +66,7 @@ public final class StyledText {
     public static Boolean iterate(String text, int start, Style current, Style reset, FormattedCharSink sink) {
         Settings settings = Mishmash.settings;
         // the second test is for a game where the Style mixin did not apply
-        if (!settings.styledText || !((Object) current instanceof StyleFx) || readingAsTyped == Thread.currentThread()) return null;
+        if (!settings.styledText || !((Object) current instanceof StyleFx)) return null;
         TextFx carried = StyleFx.of(current);
         if (carried == null && !TextCodes.needsParsing(text, start, settings.textAmpersandCodes)) return null;
         TextCodes.Options codes = options(settings);

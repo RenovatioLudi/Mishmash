@@ -106,7 +106,10 @@ public final class StatusList {
                     minecraft.font.width(names ? name : "0:00"), y, background, names, settings.statusListXOffset,
                     settings.statusListOffsetCenter);
             if (background) box(graphics, row.boxX(), row.boxY());
-            if (blink || !settings.statusListBlinkIcon) icon(graphics, effect, row.iconX(), row.iconY());
+            // the original blinks the icon only in the positions on the right; elsewhere it stays
+            if (blink || !settings.statusListBlinkIcon || !settings.statusListPosition.endsWith("right")) {
+                icon(graphics, effect, row.iconX(), row.iconY());
+            }
             if (names) {
                 text(graphics, "\u00a7" + settings.statusListNameColor + name, row, row.nameY());
             }

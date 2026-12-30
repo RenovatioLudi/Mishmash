@@ -9,7 +9,7 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 credits="Hodgepodge by mitchej123 and the GT New Horizons Team; Angelica by the GT New Horizons Team; Pickup Into Inventory by mikkerlo; TabFaces by jack"
 description='''
-Small quality of life features, most of them from GT New Horizons' Hodgepodge. Not affiliated with the GTNH team.
+Small quality of life features, most of them from Hodgepodge. Not affiliated with the GTNH team.
 '''
 
 [[dependencies.${mod_id}]]

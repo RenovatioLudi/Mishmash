@@ -17,7 +17,6 @@
     "LanPortMixin",
     "LevelDeleteMixin",
     "MusicMixin",
-    "OverlayAccessor",
     "PotionParticlesMixin",
     "ReplyCommandMixin",
     "SoundOptionsMixin",

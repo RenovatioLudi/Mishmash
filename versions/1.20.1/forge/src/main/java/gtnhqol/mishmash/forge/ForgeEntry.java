@@ -2,6 +2,7 @@ package gtnhqol.mishmash.forge;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import gtnhqol.mishmash.Mishmash;
+import gtnhqol.mishmash.client.FastPlaceClient;
 import gtnhqol.mishmash.client.Keys;
 import gtnhqol.mishmash.client.ConfigScreen;
 import gtnhqol.mishmash.effects.client.StatusList;
@@ -51,6 +52,9 @@ public final class ForgeEntry {
                     () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
             Mishmash.load("pickup into inventory", () -> ForgePickupClient.init(modBus));
             Mishmash.load("status effect list", () -> statusList(modBus));
+            Mishmash.load("fast placing message", () -> modBus.addListener(
+                    (RegisterGuiOverlaysEvent e) -> e.registerAboveAll("fast_place_message",
+                            (gui, graphics, partialTick, width, height) -> FastPlaceClient.drawMessage(graphics))));
             Mishmash.load("waypoints from chat", () -> {
                 ChatWaypoints.xaero = ModList.get().isLoaded("xaerominimap")
                         || ModList.get().isLoaded("xaerominimapfair");

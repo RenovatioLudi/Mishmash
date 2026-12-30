@@ -1,10 +1,8 @@
 package gtnhqol.mishmash.client;
 
-import gtnhqol.mishmash.mixin.OverlayAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Overlay;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 //#if <=1.21.1
 import org.lwjgl.glfw.GLFW;
 //#endif
@@ -52,18 +50,6 @@ public final class ClientCompat {
         if (!(window instanceof CloseRequest request)) return false;
         request.mishmash$clearCloseRequest();
         return true;
-        //#endif
-    }
-
-    /** Shows a message above the hotbar for {@code ticks} ticks. */
-    public static void overlayMessage(Component message, int ticks) {
-        Minecraft minecraft = Minecraft.getInstance();
-        //#if <=26.1.2
-        minecraft.gui.setOverlayMessage(message, false);
-        if ((Object) minecraft.gui instanceof OverlayAccessor overlay) overlay.mishmash$setOverlayMessageTime(ticks);
-        //#else
-        minecraft.gui.hud.setOverlayMessage(message, false);
-        if ((Object) minecraft.gui.hud instanceof OverlayAccessor overlay) overlay.mishmash$setOverlayMessageTime(ticks);
         //#endif
     }
 }

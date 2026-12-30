@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+- One-line text boxes, such as the chat input and the anvil's name field, show `&` codes applied while you type.
+- The message for switching fast block placing on or off sits where Hodgepodge draws it, without a shadow or fading.
+- The status effect list blinks the icon only when it is on the right side of the screen, as Status Effect HUD does.
+
 ## 0.1.0
 - First version, with eleven tweaks from Hodgepodge: chat and command history kept across restarts, longer chat, no box
   behind closed chat, a Refresh Sounds button, a curved Master Volume slider, no crosshair over screens, no particles from your own effects, a shorter

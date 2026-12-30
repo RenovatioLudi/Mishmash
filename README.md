@@ -12,7 +12,7 @@ Nearly everything works on your side alone. Pickup into inventory also needs Mis
 can still join that server, and you can join servers without it.
 
 ## What it does
-The defaults follow the 1.7.10 modpack these features come from.
+The defaults follow the original mods.
 
 - Picked-up items fill the main inventory before they fill empty hotbar slots. Turn it on or off with `/pickupinv`,
   in the config screen, or with a key you bind under Controls > Mishmash.
@@ -45,8 +45,8 @@ The defaults follow the 1.7.10 modpack these features come from.
   `100 64 -200`.
 
 ## Text codes
-The codes work wherever the game shows formatted text, such as chat, item names and signs. A one-line text box, such as
-the chat input, shows them as typed. The sign editor applies them as you type.
+The codes work wherever the game shows formatted text, such as chat, item names and signs. The sign editor and one-line
+text boxes, such as the chat input and the anvil's name field, show the result while you type.
 
 | Code | Effect |
 |---|---|
@@ -62,8 +62,8 @@ Write `\&` for a plain `&` that would otherwise be read as a code, as in `R\&D`.
 players see the effects only if they have Mishmash too; without it they see the codes.
 
 ## Status effect list
-The list works like bspkrs' Status Effect HUD does on 1.7.10. It sits at the middle of the right edge, and the time and
-icon blink during the last 10 seconds. Effects that lasted 20 seconds or less don't blink. In the config screen you can
+The list works like bspkrs' Status Effect HUD does on 1.7.10. It sits at the middle of the right edge. The time
+blinks during the last 10 seconds, and on the right side of the screen the icon does too. Effects that lasted 20 seconds or less don't blink. In the config screen you can
 move it to any of nine positions, add the inventory's effect box behind each row, change the colours and the blink time,
 or turn it off.
 
