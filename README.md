@@ -3,7 +3,7 @@
 [![CurseForge downloads](https://cf.way2muchnoise.eu/1899623.svg)](https://www.curseforge.com/minecraft/mc-mods/mishmash)
 
 Small quality of life features in one mod, for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3 and
-26.4 (NeoForge, Fabric). Most come from [GTNewHorizons/Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge).
+26.4 (NeoForge, Fabric). Most come from [Hodgepodge](https://github.com/GTNewHorizons/Hodgepodge).
 Not affiliated with the GTNH team.
 
 The Fabric jars need Fabric API.
@@ -12,7 +12,7 @@ Nearly everything works on your side alone. Pickup into inventory also needs Mis
 can still join that server, and you can join servers without it.
 
 ## What it does
-Defaults are what a GT New Horizons player sees.
+The defaults follow the 1.7.10 modpack these features come from.
 
 - Picked-up items fill the main inventory before they fill empty hotbar slots. Turn it on or off with `/pickupinv`,
   in the config screen, or with a key you bind under Controls > Mishmash.
@@ -38,7 +38,7 @@ Defaults are what a GT New Horizons player sees.
 - `/r <message>` replies to the last player who whispered to you, on servers and mods that have no `/r` of their own.
 - In the multiplayer screen, the list over a server's player count shows each player's face. It is fetched from
   Mojang, so a player with a default skin or on an offline server has none.
-- Colour and effect codes typed with `&` work as they do in GT New Horizons; see "Text codes" below.
+- Colour and effect codes typed with `&` work as they do in Angelica; see "Text codes" below.
 - Your status effects are listed on screen with their names and time left; see "Status effect list" below.
 - With Xaero's Minimap or JourneyMap installed, coordinates in chat are clickable. A click opens that mod's screen for
   a new waypoint with the numbers filled in. It works on `x: 100, z: -200` and on three plain numbers like
